@@ -1,0 +1,433 @@
+﻿QUERIES
+
+
+1. Trains from particular boarding station to destination. 
+Scenario: Rahul, a traveler in Ahmedabad, is planning a trip to Bhavnagar. He wants to see all the trains available for his journey.
+
+
+SELECT tid_a, t_name_a FROM
+(
+ SELECT tid AS tid_a, t_name AS t_name_a, s_name, departure_time as StationA
+ FROM stops_at
+ NATURAL JOIN train
+ NATURAL JOIN station
+ WHERE s_name = 'Ahmedabad Junction' AND tid IN (
+ SELECT tid
+ FROM stops_at
+ NATURAL JOIN train
+ NATURAL JOIN station
+ WHERE s_name = 'Bhavnagar Terminus'
+ )
+) AS r1
+INNER JOIN
+(
+ SELECT tid AS tid_b, t_name AS t_name_b, s_name, departure_time as 
+StationB
+ FROM stops_at
+ NATURAL JOIN train
+ NATURAL JOIN station
+ WHERE s_name = 'Bhavnagar Terminus' AND tid IN (
+ SELECT tid
+ FROM stops_at
+ NATURAL JOIN train
+ NATURAL JOIN station
+ WHERE s_name = 'Ahmedabad Junction'
+ )
+) AS r2
+ON r1.tid_a = r2.tid_b
+WHERE stationa<stationb
+
+
+2. Price of the ticket of a particular journey.
+Scenario: Priya, a commuter, inquires about the fare for a journey from Ahmedabad to Bhavnagar to plan her travel budget.
+
+
+SELECT fare 
+FROM ticket_fare AS tf INNER JOIN station AS starting ON tf.start_sid=starting.sid 
+INNER JOIN station AS ending ON tf.destination_sid=ending.sid
+WHERE starting.s_name='Ahmedabad Junction' AND ending.s_name='Bhavnagar 
+Terminus’;
+
+
+3. Available classes in any train. (Let tid=12)
+Scenario: Raj, a traveler, wants to know what classes are available on Train 12 to decide on his preferred seating arrangement.
+
+
+SELECT * 
+FROM relation_tc 
+WHERE tid=12;
+
+
+4. No. of seats available in a particular class of a train.
+Scenario: The Shah family, consisting of Mr. and Mrs. Shah and their grandparents, are planning a family reunion trip to Bhavnagar. They need to check the availability of seats in each class on Train 8 to accommodate everyone comfortably.
+
+
+SELECT C.Class_name, C.Available_seats
+FROM "Class" C
+INNER JOIN Train T ON C.TID = T.TID
+WHERE T.TID = 8; t
+
+
+
+
+5. Transaction history of a user.
+Scenario: Aryan, a frequent traveler, wants to review his recent ticket bookings and associated transactions to track his travel expenses.
+
+
+SELECT * 
+FROM ticket_reservation JOIN transactiondetails on 
+ticket_reservation.transactionid = transactiondetails.transaction_id
+WHERE ticket_reservation.userid = ‘user001';
+
+
+6. Details of a particular user name.
+Scenario: Meera, a customer service representative, needs to access the details of user001 to assist them with a booking issue.
+
+
+SELECT * 
+FROM "User" 
+WHERE user_id = ‘user001'
+
+
+7. Booking status of a ticket.
+Scenario: Ritu, a passenger, wants to check the current status of her booked ticket with PNR number PNR0013459 before her journey.
+
+
+SELECT bookingstatus 
+FROM ticket_reservation 
+WHERE pnr = ‘PNR0013459'
+
+
+
+
+8. Boarding station and destination of a particular ticket.
+Scenario: Ankit, a commuter, needs to know the boarding station and destination for his upcoming journey with PNR number PNR0013459.
+
+
+SELECT boarding_station, destination_station 
+FROM ticket_reservation 
+WHERE pnr = ‘PNR0013459';
+
+
+9. Date of journey.
+Scenario: Priyanka, a traveler, wants to confirm the date of her journey for the ticket with PNR number PNR0013457.
+
+
+SELECT from_date FROM ticket_reservation where pnr=‘PNR0013457’
+
+
+10. Amount to be refunded on a particular PNR no.
+Scenario: Rohit, a passenger, canceled his ticket with PNR number PNR0013456 and wants to know the refund amount he will receive.
+
+
+SELECT refund_amount FROM refund_data WHERE pnr_no=‘PNR0013456’
+
+
+11. Details of all passengers travelling on a particular PNR no.
+Scenario: The Sharma family, consisting of Mr. and Mrs. Sharma and their children, Avi and Riya, want to review their booking details for their trip with PNR number PNR0013458.
+
+
+SELECT seat_no, coach_no, tid, p_name, age, phone_number, sex
+FROM passenger
+WHERE pnr = 'PNR0013458';
+
+
+12. Bank account details in which a particular refund is to be made.
+Scenario: The railway authority needs to process a refund for a canceled ticket with PNR number PNR0013456 and retrieves the bank account details associated with the transaction for processing.
+
+
+SELECT transaction_id, amount, payment_type, upi_id, card_number, 
+refund_amount 
+FROM (transactiondetails as txn INNER JOIN ticket_reservation AS ts ON 
+txn.transaction_id=ts.transactionid) INNER JOIN refund_data AS rd ON ts.pnr = 
+rd.pnr_no;
+
+
+13. What stations does a particular train stop at.
+Scenario: Prakash, a traveler, is planning his journey on the Gujarat Express and wants to know all the stations where the train stops.
+Which all trains stop at a given station:
+
+
+SELECT st.sid, st.s_name 
+FROM stops_at AS s INNER JOIN train as tr ON s.tid = tr.tid INNER JOIN station as 
+st ON s.sid = st.sid
+WHERE tr.t_name = 'Gujarat Express’;
+
+
+14. Which all trains stop at a given station.
+Scenario: Riya, a commuter, is planning her trip from Ahmedabad Junction and wants to know all the trains that stop there to choose the most convenient option.
+
+
+SELECT tr.tid, tr.t_name 
+FROM stops_at AS s INNER JOIN train as tr ON s.tid = tr.tid INNER JOIN station as 
+st ON s.sid = st.sid
+WHERE st.s_name = 'Ahmedabad Junction’;
+
+
+15. Favorite destination of a user.
+Scenario: Aditya, a data analyst, analyzes user preferences and travel patterns to identify the favorite destination of user001 based on their booking history.
+
+
+SELECT destination_station
+FROM ticket_reservation
+WHERE userid = 'user001'
+GROUP BY userid, destination_station
+ORDER BY count(pnr) DESC
+LIMIT 1;
+
+
+16. Who manages a particular train.
+Scenario: Anushka, a railway employee, needs to find out which department or personnel is responsible for managing Train 4 to address maintenance or operational issues.
+
+
+SELECT aid
+FROM train
+WHERE tid = 4
+
+
+17. Calculate the average fare for tickets booked by users of a specific age group:
+Scenario: The marketing team wants to analyze the spending habits of different age groups to tailor promotional offers. They calculate the average fare for tickets booked by users aged 18-30, 31-45, 46-60, and above 60.
+
+
+SELECT AVG(Fare) AS AverageFare, AgeGroup
+FROM (
+SELECT TR.Fare, EXTRACT(YEAR FROM AGE(DOB)) AS Age,
+CASE
+WHEN EXTRACT(YEAR FROM AGE(DOB)) BETWEEN 18 AND 30 THEN
+'18-30'
+WHEN EXTRACT(YEAR FROM AGE(DOB)) BETWEEN 31 AND 45 THEN
+'31-45'
+WHEN EXTRACT(YEAR FROM AGE(DOB)) BETWEEN 46 AND 60 THEN
+'46-60'
+ELSE 'Above 60'
+END AS AgeGroup
+FROM Ticket_Reservation TR
+INNER JOIN "User" U ON TR.Userid = U.User_id
+) AS Subquery
+GROUP BY AgeGroup;
+
+
+18. Retrieve the top 5 most booked trains:
+Scenario: The railway management wants to identify the most popular trains to allocate resources efficiently. They retrieve the top 5 most booked trains based on the number of reservations.
+
+
+
+
+SELECT T.T_name, COUNT(TR.PNR_no) AS TotalBookings
+FROM Train T
+LEFT JOIN Ticket_Reservation TR ON T.TID = TR.TID
+GROUP BY T.T_name
+ORDER BY TotalBookings DESC
+LIMIT 5;
+
+
+19. List all passengers with their respective ticket details for a particular train and date
+of travel:
+Scenario: The ticketing department needs to prepare passenger manifests for a specific train on a particular date. They retrieve a list of all passengers along with their ticket details, including name, age, contact information, PNR number, booking status, boarding station, and destination station.
+
+
+SELECT P.P_name, P.Age, P.Phone_number, P.Email, TR.PNR_no,
+TR.Booking_status, TR.Boarding_station, TR.Destination_station
+FROM Passenger P
+INNER JOIN Travels_on TO ON P.Seat_no = TO.Seat_no AND P.Coach_no =
+TO.Coach_no AND P.TID = TO.TID
+INNER JOIN Ticket_Reservation TR ON TO.PNR_no = TR.PNR_no
+WHERE TO.TID = YourTrainID
+AND TR.From_date = ‘YYYY-MM-DD';
+
+
+20. Find the total revenue generated from ticket reservations for a specific train route
+within a given date range:
+
+
+Scenario: Railway management needs to analyze the revenue generated from ticket reservations for the route between Ahmedabad Junction and Rajkot Junction during a specific period to evaluate the profitability of this particular route.
+
+
+SELECT SUM(TR.Fare) AS TotalRevenue
+FROM Ticket_Reservation AS TR
+INNER JOIN train ON TR.TID = Train.TID
+WHERE Train.start_station = 'Ahmedabad Junction'
+AND Train.end_station = 'Rajkot Junction'
+AND TR.from_date BETWEEN '2023-05-06' AND ‘2025-05-06';
+
+
+21. Find trains that departs from a certain destination within a given time frame
+Scenario: Passengers want to find trains departing from Ahmedabad Junction between 12:00 PM and 3:00 PM to plan their travel schedule and choose a convenient departure time.
+
+
+SELECT tr.tid, tr.t_name
+FROM stops_at AS sa INNER JOIN train AS tr ON sa.tid=tr.tid
+INNER JOIN station AS st ON sa.sid=st.sid
+WHERE st.s_name = 'Ahmedabad Junction'
+AND sa.departure_time BETWEEN '12:00:00' AND ’15:00:00'
+
+
+22. List of trains a particular user has booked
+Scenario: A user wants to review all the trains they have booked in the past to track their travel history and preferences.
+
+
+SELECT R.tid, tr.t_name
+FROM (SELECT ts.tid
+FROM ticket_reservation AS ts INNER JOIN train AS tr ON ts.tid = tr.tid
+WHERE userid='user001'
+GROUP BY ts.tid
+ORDER BY count(pnr) DESC
+LIMIT 1) AS R
+INNER JOIN train AS tr ON R.tid = tr.tid;
+
+
+23. List all stations along a given train route, including departure times.
+Scenario: Passengers planning a journey on a specific train want to view all the stations along the route along with their respective departure times to plan their boarding accordingly.
+
+
+SELECT R.tid, tr.t_name
+FROM (SELECT ts.tid
+FROM ticket_reservation AS ts INNER JOIN train AS tr ON ts.tid = tr.tid
+WHERE userid='user001'
+GROUP BY ts.tid
+ORDER BY count(pnr) DESC
+LIMIT 1) AS R
+INNER JOIN train AS tr ON R.tid = tr.tid;
+
+
+24. Most frequently travelling user
+Scenario: Railway administration wants to identify the user who has made the most ticket reservations to offer them loyalty rewards or special discounts as a frequent traveler.
+
+
+SELECT userid
+FROM ticket_reservation
+GROUP BY userid
+ORDER BY count(pnr) DESC
+LIMIT 1
+
+
+25. Display the shortest travel time between two specific stations.
+ Scenario: Passengers planning a journey between Bhavnagar Terminus and Ahmedabad Junction want to find the train with the shortest travel time to optimize their travel plans and minimize journey duration.
+SELECT *
+FROM (
+SELECT tid AS tid_a, t_name AS t_name_a, s_name, departure_time as StationA
+FROM stops_at
+NATURAL JOIN train
+NATURAL JOIN station
+WHERE s_name = 'Bhavnagar Terminus' AND tid IN (
+SELECT tidFROM stops_at
+NATURAL JOIN train
+NATURAL JOIN station
+WHERE s_name = 'Ahmedabad Junction'
+)
+) AS r1
+INNER JOIN
+(
+SELECT tid AS tid_b, t_name AS t_name_b, s_name, departure_time as
+StationB
+FROM stops_at
+NATURAL JOIN train
+NATURAL JOIN station
+WHERE s_name = 'Ahmedabad Junction' AND tid IN (
+SELECT tid
+FROM stops_at
+NATURAL JOIN train
+NATURAL JOIN station
+WHERE s_name = 'Bhavnagar Terminus'
+)
+) AS r2
+ON r1.tid_a = r2.tid_b
+WHERE stationa<stationb
+ORDER BY stationb-stationa
+LIMIT 1;
+
+
+26. Find trains with available sleeper or berth options.
+Scenario: Neha and her friends are planning a train journey and prefer sleeper or berth options for their overnight travel. They search for trains that offer these accommodations.
+
+
+SELECT tr.tid, tr.t_name
+FROM "Class" AS cl INNER JOIN train AS tr ON cl.tid=tr.tid
+WHERE cl.class_id='SL'
+
+
+27. Retrieve information on dining options available on board of a particular type along with their price.
+Scenario: Alisha, a traveler, is interested in knowing the dining options available on board that serve vegetarian meals and their respective prices to plan her journey accordingly.
+
+
+SELECT *
+FROM meal
+WHERE “Type"='Vegetarian';
+
+
+28. List all passengers with a given food preference on a given train
+Scenario: The catering department needs to prepare meals for passengers with specific food preferences, such as vegetarian or non-vegetarian. They retrieve a list of passengers with their chosen food preferences on a particular train.
+
+
+SELECT f.item_no, f.item_name
+FROM passenger AS pa INNER JOIN meal as f ON pa.item_code=f.item_no
+WHERE pnr=‘PNR0013458';
+
+
+29. Total refund amount in a particular time period
+Scenario: The finance department needs to reconcile refund transactions for the month of April 2024. They calculate the total refund amount processed during this time period.
+
+
+SELECT sum(refund_amount) AS TotalRefund
+FROM refund_data
+WHERE departure_date BETWEEN '2024-04-01' AND ‘2024-04-30';
+
+
+30. Total occupancy in a particular train
+Scenario: The operations team wants to assess the occupancy rate for Train 1 on April 25th, 2024, to ensure optimal utilization of resources and plan for any additional services if needed. They calculate the total number of passengers booked on the train for that specific date.
+
+
+SELECT sum(numpassenger)
+FROM ticket_reservation
+WHERE tid=1 AND from_date=‘2024-04-25’;
+
+
+31. How many times has a user cancelled their ticket
+Scenario: Deepak, a frequent traveler, wants to know how many times he has canceled his tickets to evaluate his travel plans and preferences.
+
+
+SELECT count(pnr_no) AS NumCancellation
+FROM refund_data AS rd INNER JOIN ticket_reservation AS tr ON rd.pnr_no=tr.pnr
+WHERE userid=‘user001’;
+
+
+32. What is a users favourite train to travel on
+Scenario: Riya, a regular commuter, wants to know which train she prefers the most based on her booking history. She's curious to see her favorite train for future travel plans.
+SELECT ti.tid, tr.t_name
+FROM ticket_reservation AS ti INNER JOIN train AS tr ON ti.tid=tr.tid
+WHERE ti.userid='user002'
+GROUP BY ti.tid, tr.t_name
+ORDER BY count(pnr) DESC
+LIMIT 1;
+
+
+33. Meal most preferred by passengers
+Scenario: The catering department is planning the menu for onboard meals and wants to know which meal option is most preferred by passengers based on past bookings.
+
+
+SELECT me.item_no, me.item_name
+FROM meal AS me INNER JOIN passenger AS pa ON me.item_no=pa.item_code
+GROUP BY me.item_no, me.item_name
+ORDER BY count(*) DESC
+LIMIT 1;
+
+
+34. Busiest Station
+Scenario: The station management team wants to identify the busiest station in terms of train traffic to allocate resources effectively and improve passenger services.
+
+
+SELECT s.sid, s.s_name
+FROM stops_at AS sa INNER JOIN station AS s ON sa.sid=s.sid
+GROUP BY s.sid, s.s_name
+ORDER BY count(tid) DESC
+LIMIT 1;
+
+
+35. Number of passengers from particular age group
+Scenario: The marketing team wants to understand the demographic of passengers within a specific age group (18-30 years old) to tailor marketing campaigns and services to their preferences.
+
+
+SELECT COUNT(*) AS passenger_count
+FROM passenger
+WHERE EXTRACT(YEAR FROM AGE(dob)) >= 18 AND EXTRACT(YEAR FROM
+AGE(dob)) <= 30;

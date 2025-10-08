@@ -1,0 +1,134 @@
+CREATE SCHEMA BookMyRail;
+
+SET Search_path to BookMyRail;
+
+CREATE TABLE Train (
+	TID INTEGER PRIMARY KEY,
+	T_name VARCHAR(255) NOT NULL,
+	Start_station VARCHAR(255),
+	End_station VARCHAR(255),
+	Duration TIME,
+	AID INTEGER NOT NULL REFERENCES "Admin"(AID),
+	UNIQUE(T_name)
+);
+
+CREATE TABLE Stops_at (
+	TID INT,
+	SID VARCHAR(3),
+	Departure_time TIME,
+	PRIMARY KEY(TID,SID),
+	FOREIGN KEY(TID) REFERENCES Train(TID),
+	FOREIGN KEY(SID) REFERENCES Station(SID)
+);
+
+CREATE TABLE Station (
+	SID VARCHAR(3) PRIMARY KEY,
+	S_name VARCHAR(255),
+	"Location" VARCHAR(255) 
+);
+
+CREATE TABLE Login_details (
+	Login_id VARCHAR(100) PRIMARY KEY, 
+	Login_pwd VARCHAR(100) NOT NULL,
+     CONSTRAINT Login_pwd CHECK (
+        Login_pwd ~ '[0-9]' 
+        AND Login_pwd ~ '[a-zA-Z]' 
+        AND Login_pwd ~ '[!@#$%^&*()_+]' 
+        AND LENGTH(Login_pwd) >= 8
+     )
+);
+
+CREATE TABLE "Admin" (
+	AID INTEGER PRIMARY KEY,
+	A_name VARCHAR(255) NOT NULL,
+	Login_id VARCHAR(100) REFERENCES Login_details(Login_id)
+);
+
+CREATE TABLE "User" (
+	User_id VARCHAR(100) PRIMARY KEY,
+	Age INTEGER NOT NULL,
+	U_name VARCHAR(255) NOT NULL,
+	DOB DATE NOT NULL,
+	Sex CHAR(1) NOT NULL,
+	Login_id VARCHAR(100) REFERENCES Login_details(Login_id)
+);
+
+CREATE TABLE ticket_reservation(
+	PNR CHAR(10) PRIMARY KEY,
+	BookingStatus VARCHAR(10),
+	Boarding_station VARCHAR(255) NOT NULL,
+	Destination_station VARCHAR(255) NOT NULL,
+	TID INTEGER NOT NULL,
+	Fare DECIMAL(7,2),
+	From_date DATE NOT NULL,
+	Arrival_date DATE NOT NULL,
+	UserID VARCHAR(100) NOT NULL REFERENCES "User"(user_id),
+	NumPassenger INTEGER NOT NULL,
+	TransactionID VARCHAR(20) NOT NULL REFERENCES "TRANSACTION"(transaction_id)
+);
+
+CREATE TABLE Refund_data( 
+	PNR_no CHAR(10) REFERENCES Ticket_reservation(PNR_no),
+	Refund_amount DECIMAL(7,2) NOT NULL,
+	Departure_date DATE NOT NULL,
+	PRIMARY KEY(PNR_no)
+);
+
+CREATE TABLE Passenger(
+	PNR char(10) REFERENCES Ticket_Reservation(PNR_no),
+	Seat_no INT,
+    Coach_no VARCHAR(5),
+	TID INT,
+	P_name VARCHAR(255) NOT NULL,
+	Age SMALLINT NOT NULL,
+	Phone_number VARCHAR(15) NOT NULL,
+	Email VARCHAR(50),
+	Sex CHAR(1) NOT NULL,
+	DOB DATE NOT NULL,
+	Item_code Char(4) REFERENCES Meal(Item_no),
+	PRIMARY KEY(Seat_no,Coach_no,TID)
+);
+
+CREATE TABLE "Class"(
+	Class_id VARCHAR(20),
+	Seats_per_coach INT NOT NULL,
+	Class_name VARCHAR(255) NOT NULL,
+	TID INT REFERENCES Train(TID),
+	Available_seats INT NOT NULL,
+	PRIMARY KEY(Class_id,TID),
+	CONSTRAINT Chk_available_seats CHECK  (
+		Available_seats <= Seats_per_coach
+	)
+);
+
+CREATE TABLE Relation_TC (
+	Class_id VARCHAR(20) REFERENCES "Class"(Class_id),
+	TID INT REFERENCES Train(TID),
+	PRIMARY KEY(Class_id,TID)
+);
+
+CREATE TABLE Transactiondetails (
+	TRANSACTION_ID VARCHAR(20) PRIMARY KEY,
+	AMOUNT DECIMAL(7,2) NOT NULL,
+	PAYMENT_TYPE VARCHAR(20) NOT NULL,
+	UPI_ID VARCHAR(40),
+	CARD_NUMBER CHAR(16),
+	CVV CHAR(3),
+	EXPIRY_DATE CHAR(7)
+);
+
+
+
+CREATE TABLE Meal(
+	Item_no CHAR(4) PRIMARY KEY,
+	Item_name VARCHAR(100),
+	"Type" VARCHAR(50),
+	Price INT
+);
+
+CREATE TABLE Ticket_Fare (
+    Start_SID VARCHAR(3) NOT NULL,
+    Destination_SID VARCHAR(3) NOT NULL,
+    Fare DECIMAL(7,2) NOT NULL,
+    PRIMARY KEY (Start_SID, Destination_SID)
+);

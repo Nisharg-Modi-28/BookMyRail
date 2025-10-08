@@ -1,0 +1,1150 @@
+INSERT INTO Train (TID, T_name, Start_station, End_station, Duration, AID) VALUES
+(1, 'Gujarat Express', 'Ahmedabad Junction', 'Bhavnagar Terminus', '08:00:00', 100),
+(2, 'Saurashtra Mail', 'Gandhinagar Capital', 'Bhavnagar Terminus', '02:30:00', 101),
+(3, 'Vadodara Superfast', 'Vadodara Junction', 'Surendranagar Junction', '05:45:00', 102),
+(4, 'Rajkot Intercity', 'Ahmedabad Junction', 'Rajkot Junction', '04:15:00', 100),
+(5, 'Bhavnagar Express', 'Mehsana Junction', 'Bhavnagar Terminus', '06:30:00', 101),
+(6, 'Anand Fast Passenger', 'Anand Junction', 'Navsari Railway Station', '07:45:00', 102),
+(7, 'Patan Passenger', 'Valsad Railway Station', 'Patan Junction', '09:00:00', 100),
+(8, 'Navsari Local', 'Navsari Railway Station', 'Ahmedabad Junction', '03:30:00', 101),
+(9, 'Bharuch Commuter', 'Bharuch Junction', 'Dahod Railway Station', '05:00:00', 102),
+(10, 'Patan Express', 'Patan Junction', 'Ankleshwar Junction', '06:15:00', 103),
+(11, 'Mehsana Passenger', 'Mehsana Junction', 'Nadiad Junction', '02:45:00', 100),
+(12, 'Godhra Local', 'Godhra Junction', 'Bharuch Junction', '03:30:00', 101),
+(13, 'Dahod Fast', 'Dahod Railway Station', 'Valsad Railway Station', '08:00:00', 102),
+(14, 'Ankleshwar Express', 'Ankleshwar Junction', 'Surendranagar Junction', '09:30:00', 100),
+(15, 'Nadiad Superfast', 'Nadiad Junction', 'Gandhinagar Capital', '04:45:00', 101),
+(16, 'Bhuj Deluxe', 'Bhuj Railway Station', 'Surat Railway Station', '12:00:00', 102),
+(17, 'Junagadh Express', 'Junagadh Junction', 'Ahmedabad Junction', '05:30:00', 100),
+(18, 'Rajkot Superfast', 'Rajkot Junction', 'Valsad Railway Station', '08:45:00', 101),
+(19, 'Surendranagar Deluxe', 'Surendranagar Junction', 'Bhavnagar Terminus', '07:15:00', 102),
+(20, 'Bhavnagar Fast', 'Bhavnagar Terminus', 'Navsari Railway Station', '10:00:00', 100);
+
+INSERT INTO Station (SID, S_name, "Location") VALUES
+('001', 'Ahmedabad Junction', 'Ahmedabad'),
+('002', 'Vadodara Junction', 'Vadodara'),
+('003', 'Surat Railway Station', 'Surat'),
+('004', 'Rajkot Junction', 'Rajkot'),
+('005', 'Bhavnagar Terminus', 'Bhavnagar'),
+('006', 'Junagadh Junction', 'Junagadh'),
+('007', 'Valsad Railway Station', 'Valsad'),
+('008', 'Anand Junction', 'Anand'),
+('009', 'Surendranagar Junction', 'Surendranagar'),
+('010', 'Jamnagar Railway Station', 'Jamnagar'),
+('011', 'Gandhinagar Capital', 'Gandhinagar'),
+('012', 'Bharuch Junction', 'Bharuch'),
+('013', 'Patan Junction', 'Patan'),
+('014', 'Navsari Railway Station', 'Navsari'),
+('015', 'Mehsana Junction', 'Mehsana'),
+('016', 'Godhra Junction', 'Godhra'),
+('017', 'Dahod Railway Station', 'Dahod'),
+('018', 'Ankleshwar Junction', 'Ankleshwar'),
+('019', 'Nadiad Junction', 'Nadiad'),
+('020', 'Bhuj Railway Station', 'Bhuj');
+
+INSERT INTO Stops_at (TID, SID, Departure_time) VALUES
+(1, '001', '08:00:00'),
+(1, '002', '09:30:00'),
+(1, '003', '11:00:00'),
+(1, '005', '13:30:00'),
+
+(2, '011', '10:30:00'),
+(2, '005', '13:00:00'),
+
+(3, '002', '05:45:00'),
+(3, '009', '08:30:00'),
+
+(4, '001', '07:00:00'),
+(4, '004', '08:45:00'),
+
+(5, '015', '05:00:00'),
+(5, '003', '07:00:00'),
+(5, '005', '09:30:00'),
+
+(6, '008', '06:15:00'),
+(6, '006', '08:30:00'),
+(6, '014', '10:15:00'),
+
+(7, '007', '08:00:00'),
+(7, '010', '10:30:00'),
+(7, '013', '12:45:00'),
+
+(8, '014', '07:00:00'),
+(8, '003', '09:30:00'),
+(8, '001', '11:15:00'),
+
+(9, '012', '06:30:00'),
+(9, '014', '08:45:00'),
+(9, '017', '11:00:00'),
+
+(10, '013', '07:15:00'),
+(10, '012', '09:45:00'),
+(10, '018', '12:00:00'),
+
+(11, '015', '06:00:00'),
+(11, '019', '07:30:00'),
+
+(12, '016', '07:30:00'),
+(12, '019', '09:45:00'),
+(12, '012', '11:30:00'),
+
+(13, '017', '06:45:00'),
+(13, '014', '09:00:00'),
+(13, '007', '11:00:00'),
+
+(14, '018', '08:15:00'),
+(14, '005', '10:45:00'),
+(14, '006', '13:00:00'),
+(14, '009', '15:00:00'),
+
+(15, '019', '06:00:00'),
+(15, '001', '06:30:00'),
+(15, '011', '10:15:00'),
+(15, '015', '07:00:00'),
+
+(16, '020', '09:00:00'),
+(16, '009', '13:45:00'),
+(16, '005', '13:45:00'),
+(16, '001', '14:45:00'),
+(16, '002', '15:45:00'),
+(16, '003', '16:30:00'),
+
+(17, '006', '06:30:00'),
+(17, '009', '08:45:00'),
+(17, '004', '10:30:00'),
+(17, '005', '11:30:00'),
+(17, '001', '12:30:00'),
+
+(18, '004', '07:15:00'),
+(18, '010', '08:15:00'),
+(18, '005', '09:15:00'),
+(18, '018', '10:45:00'),
+(18, '007', '11:30:00'),
+
+(19, '009', '06:30:00'),
+(19, '004', '08:00:00'),
+(19, '005', '10:15:00'),
+
+(20, '005', '07:45:00'),
+(20, '001', '09:30:00'),
+(20, '017', '11:00:00');
+(20, '014', '13:00:00');
+
+
+INSERT INTO "Class" (Class_id, Seats_per_coach, Class_name, TID,Available_seats) VALUES
+('1A', 30, 'AC First Class', 8,20),
+('2A', 60, 'AC 2 Tier', 8,60),
+('3A', 90, 'AC 3 Tier', 8,35),
+('SL', 100, 'Sleeper Class', 9,45),
+('CC', 80, 'Chair Car', 9,70),
+('EC', 50, 'Executive Class', 9,50),
+('1A', 20, 'AC First Class', 10,4),
+('2A', 40, 'AC 2 Tier', 10,0),
+('3A', 60, 'AC 3 Tier', 10,25),
+('1A', 25, 'AC First Class', 11,25),
+('2A', 50, 'AC 2 Tier', 11,15),
+('3A', 75, 'AC 3 Tier', 11,20),
+('1A', 30, 'AC First Class', 12,0),
+('2A', 60, 'AC 2 Tier', 12,60),
+('3A', 90, 'AC 3 Tier', 12,56),
+('SL', 100, 'Sleeper Class', 13,50),
+('CC', 80, 'Chair Car', 13,45),
+('EC', 50, 'Executive Class', 13,25),
+('1A', 20, 'AC First Class', 14,10),
+('2A', 40, 'AC 2 Tier', 14,14),
+('3A', 60, 'AC 3 Tier', 14,35),
+('1A', 25, 'AC First Class', 15,25),
+('2A', 50, 'AC 2 Tier', 15,47),
+('3A', 75, 'AC 3 Tier', 15,25),
+('1A', 30, 'AC First Class', 16,27),
+('2A', 60, 'AC 2 Tier', 16,55),
+('3A', 90, 'AC 3 Tier', 16,56),
+('SL', 100, 'Sleeper Class', 17,01),
+('CC', 80, 'Chair Car', 17,79),
+('EC', 50, 'Executive Class', 17,1),
+('1A', 20, 'AC First Class', 18,0),
+('2A', 40, 'AC 2 Tier', 18,04),
+('3A', 60, 'AC 3 Tier', 18,23),
+('1A', 25, 'AC First Class', 19,0),
+('2A', 50, 'AC 2 Tier', 19,6),
+('3A', 75, 'AC 3 Tier', 19,8),
+('1A', 30, 'AC First Class', 20,9),
+('2A', 60, 'AC 2 Tier', 20,0),
+('3A', 90, 'AC 3 Tier', 20,0);
+
+
+INSERT INTO "User" (User_id, Age, U_name, DOB, Sex, Login_id) VALUES
+('user001', 25, 'John Doe', '1999-05-15', 'M', 'login001'),
+('user002', 30, 'Alice Smith', '1994-09-20', 'F', 'login002'),
+('user003', 35, 'Bob Johnson', '1989-03-10', 'M', 'login003'),
+('user004', 28, 'Emily Brown', '1996-11-28', 'F', 'login004'),
+('user005', 32, 'Michael Wilson', '1992-07-08', 'M', 'login005'),
+('user006', 27, 'Jessica Lee', '1997-02-14', 'F', 'login006'),
+('user007', 40, 'David Martinez', '1982-12-05', 'M', 'login007'),
+('user008', 23, 'Jennifer Taylor', '2001-04-18', 'F', 'login008'),
+('user009', 36, 'Christopher Anderson', '1988-10-30', 'M', 'login009'),
+('user010', 29, 'Sarah Rodriguez', '1995-08-22', 'F', 'login010'),
+('user011', 26, 'Matthew Garcia', '1998-06-25', 'M', 'login011'),
+('user012', 31, 'Amanda Hernandez', '1993-01-12', 'F', 'login012'),
+('user013', 34, 'James Lopez', '1990-09-03', 'M', 'login013'),
+('user014', 33, 'Ashley Perez', '1991-11-07', 'F', 'login014'),
+('user015', 37, 'Daniel Turner', '1987-07-19', 'M', 'login015'),
+('user016', 24, 'Jessica Gonzalez', '2000-03-30', 'F', 'login016'),
+('user017', 38, 'Ryan King', '1986-05-04', 'M', 'login017'),
+('user018', 28, 'Mary Wright', '1996-02-16', 'F', 'login018'),
+('user019', 39, 'Paul Scott', '1985-08-10', 'M', 'login019'),
+('user020', 25, 'Stephanie Green', '1999-04-22', 'F', 'login020'),
+('user021', 26, 'Jonathan Adams', '1998-10-14', 'M', 'login021'),
+('user022', 29, 'Lauren Baker', '1995-06-08', 'F', 'login022'),
+('user023', 32, 'Thomas Campbell', '1992-12-30', 'M', 'login023'),
+('user024', 31, 'Rebecca Carter', '1993-04-02', 'F', 'login024'),
+('user025', 35, 'Dennis Clark', '1988-08-18', 'M', 'login025'),
+('user026', 28, 'Danielle Collins', '1996-02-25', 'F', 'login026'),
+('user027', 33, 'Timothy Cook', '1991-07-11', 'M', 'login027'),
+('user028', 27, 'Heather Cooper', '1997-01-28', 'F', 'login028'),
+('user029', 34, 'Jason Cox', '1990-03-22', 'M', 'login029'),
+('user030', 30, 'Melissa Diaz', '1994-09-15', 'F', 'login030'),
+('user031', 29, 'Kenneth Evans', '1995-05-03', 'M', 'login031'),
+('user032', 26, 'Catherine Flores', '1998-11-27', 'F', 'login032'),
+('user033', 31, 'Anthony Garcia', '1993-03-10', 'M', 'login033'),
+('user034', 28, 'Tiffany Gonzalez', '1996-07-28', 'F', 'login034'),
+('user035', 33, 'Nicholas Green', '1991-01-14', 'M', 'login035'),
+('user036', 27, 'Stephanie Hall', '1997-05-08', 'F', 'login036'),
+('user037', 34, 'Eric Harris', '1990-09-30', 'M', 'login037'),
+('user038', 30, 'Angela Hernandez', '1994-11-02', 'F', 'login038'),
+('user039', 35, 'Steven Hill', '1989-03-18', 'M', 'login039'),
+('user040', 29, 'Rachel Howard', '1995-08-11', 'F', 'login040'),
+('user041', 26, 'Matthew Jackson', '1998-07-20', 'M', 'login041'),
+('user042', 29, 'Emily James', '1995-05-12', 'F', 'login042'),
+('user043', 32, 'Jacob Jenkins', '1992-11-04', 'M', 'login043'),
+('user044', 31, 'Jessica Johnson', '1993-02-16', 'F', 'login044'),
+('user045', 35, 'Brandon Jones', '1988-06-30', 'M', 'login045'),
+('user046', 28, 'Sarah Kelly', '1996-10-24', 'F', 'login046'),
+('user047', 33, 'Nicholas King', '1991-04-14', 'M', 'login047'),
+('user048', 27, 'Kayla Lee', '1997-08-08', 'F', 'login048'),
+('user049', 34, 'Justin Lewis', '1990-12-22', 'M', 'login049'),
+('user050', 30, 'Hannah Lopez', '1994-09-05', 'F', 'login050'),
+('user051', 29, 'Joshua Martin', '1995-07-28', 'M', 'login051'),
+('user052', 26, 'Lauren Martinez', '1998-03-20', 'F', 'login052'),
+('user053', 31, 'Andrew Miller', '1993-09-12', 'M', 'login053'),
+('user054', 28, 'Samantha Mitchell', '1996-01-04', 'F', 'login054'),
+('user055', 33, 'Joseph Moore', '1991-05-26', 'M', 'login055'),
+('user056', 27, 'Megan Morgan', '1997-11-18', 'F', 'login056'),
+('user057', 34, 'Tyler Morris', '1990-07-10', 'M', 'login057'),
+('user058', 30, 'Alyssa Murphy', '1994-02-02', 'F', 'login058'),
+('user059', 35, 'William Nelson', '1989-08-17', 'M', 'login059'),
+('user060', 29, 'Katherine Parker', '1995-06-09', 'F', 'login060'),
+('user061', 26, 'John Peterson', '1998-12-03', 'M', 'login061'),
+('user062', 31, 'Alexis Phillips', '1993-06-25', 'F', 'login062'),
+('user063', 28, 'Michael Powell', '1996-02-17', 'M', 'login063'),
+('user064', 33, 'Brittany Ramirez', '1991-10-09', 'F', 'login064'),
+('user065', 27, 'David Reed', '1997-04-01', 'M', 'login065'),
+('user066', 34, 'Sara Rivera', '1990-08-23', 'F', 'login066'),
+('user067', 30, 'Daniel Roberts', '1994-04-15', 'M', 'login067'),
+('user068', 35, 'Ashley Robinson', '1989-12-07', 'F', 'login068'),
+('user069', 29, 'James Rodriguez', '1995-08-29', 'M', 'login069'),
+('user070', 26, 'Grace Rogers', '1998-02-20', 'F', 'login070'),
+('user071', 31, 'Christopher Ross', '1993-08-13', 'M', 'login071'),
+('user072', 28, 'Emily Russell', '1996-12-05', 'F', 'login072'),
+('user073', 33, 'Daniel Sanchez', '1991-06-27', 'M', 'login073'),
+('user074', 27, 'Ashley Sanders', '1997-02-18', 'F', 'login074'),
+('user075', 34, 'Matthew Scott', '1990-10-10', 'M', 'login075'),
+('user076', 30, 'Madison Simmons', '1994-06-02', 'F', 'login076'),
+('user077', 35, 'Jacob Smith', '1989-11-24', 'M', 'login077'),
+('user078', 29, 'Olivia Stewart', '1995-09-16', 'F', 'login078'),
+('user079', 26, 'Andrew Taylor', '1998-03-09', 'M', 'login079'),
+('user080', 31, 'Jessica Thomas', '1993-07-01', 'F', 'login080'),
+('user081', 28, 'Tyler Thompson', '1996-01-24', 'M', 'login081'),
+('user082', 33, 'Hannah Torres', '1991-05-16', 'F', 'login082'),
+('user083', 27, 'James Turner', '1997-09-08', 'M', 'login083'),
+('user084', 34, 'Megan Walker', '1990-11-30', 'F', 'login084'),
+('user085', 30, 'Michael Ward', '1994-07-22', 'M', 'login085'),
+('user086', 35, 'Elizabeth Washington', '1989-12-14', 'F', 'login086'),
+('user087', 29, 'Ryan White', '1995-08-06', 'M', 'login087'),
+('user088', 26, 'Emily Williams', '1998-04-28', 'F', 'login088'),
+('user089', 31, 'John Wilson', '1993-10-20', 'M', 'login089'),
+('user090', 28, 'Amelia Wood', '1996-02-11', 'F', 'login090'),
+('user091', 33, 'Jennifer Wright', '1991-06-05', 'F', 'login091'),
+('user092', 27, 'Matthew Young', '1997-10-27', 'M', 'login092'),
+('user093', 34, 'Emma Allen', '1990-12-19', 'F', 'login093'),
+('user094', 30, 'William Anderson', '1994-08-11', 'M', 'login094'),
+('user095', 35, 'Madison Bailey', '1989-07-03', 'F', 'login095'),
+('user096', 29, 'Anthony Barnes', '1995-03-25', 'M', 'login096'),
+('user097', 26, 'Laura Bell', '1998-09-16', 'F', 'login097'),
+('user098', 31, 'Jacob Bennett', '1993-01-08', 'M', 'login098'),
+('user099', 28, 'Jessica Brooks', '1996-05-31', 'F', 'login099'),
+('user100', 33, 'Michael Brown', '1991-11-22', 'M', 'login100'),
+('user101', 27, 'Amanda Butler', '1997-03-14', 'F', 'login101'),
+('user102', 34, 'Justin Campbell', '1990-07-06', 'M', 'login102'),
+('user103', 30, 'Sarah Carter', '1994-01-28', 'F', 'login103'),
+('user104', 35, 'Matthew Clark', '1989-05-21', 'M', 'login104'),
+('user105', 29, 'Rebecca Collins', '1995-09-12', 'F', 'login105'),
+('user106', 26, 'Daniel Cook', '1998-01-04', 'M', 'login106'),
+('user107', 31, 'Emily Cooper', '1993-07-27', 'F', 'login107'),
+('user108', 28, 'Joshua Cox', '1996-11-18', 'M', 'login108'),
+('user109', 33, 'Lauren Cruz', '1991-03-11', 'F', 'login109'),
+('user110', 27, 'Christopher Davis', '1997-07-03', 'M', 'login110'),
+('user111', 34, 'Jessica Diaz', '1990-10-25', 'F', 'login111'),
+('user112', 30, 'Tyler Edwards', '1994-04-17', 'M', 'login112'),
+('user113', 35, 'Hannah Evans', '1989-08-09', 'F', 'login113'),
+('user114', 29, 'Andrew Fisher', '1995-12-01', 'M', 'login114'),
+('user115', 26, 'Olivia Flores', '1998-06-23', 'F', 'login115'),
+('user116', 31, 'Michael Foster', '1993-12-15', 'M', 'login116'),
+('user117', 28, 'Elizabeth Garcia', '1996-10-07', 'F', 'login117'),
+('user118', 33, 'David Gonzalez', '1991-02-28', 'M', 'login118'),
+('user119', 27, 'Emily Gray', '1997-06-22', 'F', 'login119'),
+('user120', 34, 'James Green', '1990-11-14', 'M', 'login120'),
+('user121', 30, 'Emma Griffin', '1994-03-06', 'F', 'login121'),
+('user122', 35, 'Ryan Hall', '1989-07-28', 'M', 'login122'),
+('user123', 29, 'Hannah Hamilton', '1995-01-19', 'F', 'login123'),
+('user124', 26, 'Joshua Harris', '1998-05-11', 'M', 'login124'),
+('user125', 31, 'Madison Hernandez', '1993-09-03', 'F', 'login125'),
+('user126', 28, 'David Hill', '1996-01-25', 'M', 'login126'),
+('user127', 33, 'Taylor Howard', '1991-05-17', 'F', 'login127'),
+('user128', 27, 'Sarah Hughes', '1997-11-09', 'M', 'login128'),
+('user129', 34, 'Matthew Jackson', '1990-03-02', 'F', 'login129'),
+('user130', 30, 'Kayla James', '1994-07-24', 'M', 'login130'),
+('user131', 35, 'Daniel Jenkins', '1989-12-16', 'M', 'login131'),
+('user132', 29, 'Jessica Johnson', '1995-08-08', 'F', 'login132'),
+('user133', 26, 'Brandon Jones', '1998-01-30', 'M', 'login133'),
+('user134', 31, 'Sarah Kelly', '1993-07-22', 'F', 'login134'),
+('user135', 28, 'Nicholas King', '1996-11-13', 'M', 'login135'),
+('user136', 33, 'Kayla Lee', '1991-03-06', 'F', 'login136'),
+('user137', 27, 'Andrew Lewis', '1997-06-28', 'M', 'login137'),
+('user138', 34, 'Megan Lewis', '1990-10-20', 'F', 'login138'),
+('user139', 30, 'Jacob Lopez', '1994-02-11', 'M', 'login139'),
+('user140', 35, 'Alexis Lopez', '1989-06-04', 'F', 'login140'),
+('user141', 29, 'Matthew Martin', '1995-12-27', 'M', 'login141'),
+('user142', 26, 'Lauren Martinez', '1998-06-19', 'F', 'login142'),
+('user143', 31, 'Jacob Martinez', '1993-12-11', 'M', 'login143'),
+('user144', 28, 'Samantha Martinez', '1996-04-03', 'F', 'login144'),
+('user145', 33, 'Joshua Martinez', '1991-09-25', 'M', 'login145'),
+('user146', 27, 'Emily Miller', '1997-01-17', 'F', 'login146'),
+('user147', 34, 'Joseph Mitchell', '1990-05-09', 'M', 'login147'),
+('user148', 30, 'Megan Mitchell', '1994-09-01', 'F', 'login148'),
+('user149', 35, 'Matthew Mitchell', '1989-12-24', 'M', 'login149'),
+('user150', 29, 'Lauren Moore', '1995-08-16', 'F', 'login150'),
+('user151', 26, 'Christopher Morgan', '1998-02-08', 'M', 'login151'),
+('user152', 31, 'Megan Morris', '1993-06-01', 'F', 'login152'),
+('user153', 28, 'Michael Morris', '1996-09-23', 'M', 'login153'),
+('user154', 33, 'Hannah Morris', '1991-01-14', 'F', 'login154'),
+('user155', 27, 'David Morris', '1997-05-08', 'M', 'login155'),
+('user156', 34, 'Sarah Nelson', '1990-09-30', 'F', 'login156'),
+('user157', 30, 'Matthew Nelson', '1994-11-22', 'M', 'login157'),
+('user158', 35, 'Rachel Nelson', '1989-05-14', 'F', 'login158'),
+('user159', 29, 'Michael Nguyen', '1995-03-07', 'M', 'login159'),
+('user160', 26, 'Jennifer Nguyen', '1998-07-29', 'F', 'login160'),
+('user161', 31, 'Daniel Parker', '1993-11-20', 'M', 'login161'),
+('user162', 28, 'Jessica Parker', '1996-05-13', 'F', 'login162'),
+('user163', 33, 'Andrew Patterson', '1991-09-04', 'M', 'login163'),
+('user164', 27, 'Lauren Perez', '1997-12-27', 'F', 'login164'),
+('user165', 34, 'Jacob Perry', '1990-04-19', 'M', 'login165'),
+('user166', 30, 'Jessica Phillips', '1994-08-11', 'F', 'login166'),
+('user167', 35, 'David Powell', '1989-12-03', 'M', 'login167'),
+('user168', 29, 'Brittany Price', '1995-07-26', 'F', 'login168'),
+('user169', 26, 'Michael Price', '1998-01-17', 'M', 'login169'),
+('user170', 31, 'Sarah Ramirez', '1993-05-10', 'F', 'login170'),
+('user171', 28, 'Matthew Ramirez', '1996-09-01', 'M', 'login171'),
+('user172', 33, 'Ashley Reed', '1991-12-24', 'F', 'login172'),
+('user173', 27, 'Daniel Reed', '1997-04-16', 'M', 'login173'),
+('user174', 34, 'Elizabeth Reed', '1990-08-08', 'F', 'login174'),
+('user175', 30, 'Jacob Reyes', '1994-01-30', 'M', 'login175'),
+('user176', 35, 'Jessica Reyes', '1989-05-23', 'F', 'login176'),
+('user177', 29, 'Michael Reynolds', '1995-09-15', 'M', 'login177'),
+('user178', 26, 'Jessica Richardson', '1998-01-07', 'F', 'login178'),
+('user179', 31, 'Daniel Rivera', '1993-05-31', 'M', 'login179'),
+('user180', 28, 'Emily Rivera', '1996-11-22', 'F', 'login180'),
+('user181', 33, 'Matthew Rivera', '1991-03-16', 'M', 'login181'),
+('user182', 27, 'Ashley Roberts', '1997-07-09', 'F', 'login182'),
+('user183', 34, 'Michael Roberts', '1990-10-31', 'M', 'login183'),
+('user184', 30, 'Jessica Robinson', '1994-02-22', 'F', 'login184'),
+('user185', 35, 'Jacob Rodriguez', '1989-06-16', 'M', 'login185'),
+('user186', 29, 'Emily Rodriguez', '1995-10-09', 'F', 'login186'),
+('user187', 26, 'Andrew Rogers', '1998-02-01', 'M', 'login187'),
+('user188', 31, 'Olivia Ross', '1993-06-25', 'F', 'login188'),
+('user189', 28, 'Jacob Russell', '1996-10-17', 'M', 'login189'),
+('user190', 33, 'Madison Ryan', '1991-02-08', 'F', 'login190'),
+('user191', 27, 'David Sanchez', '1997-06-01', 'M', 'login191'),
+('user192', 34, 'Lauren Sanders', '1990-09-24', 'F', 'login192'),
+('user193', 30, 'Matthew Scott', '1994-01-16', 'M', 'login193'),
+('user194', 35, 'Emily Simmons', '1989-05-10', 'F', 'login194'),
+('user195', 29, 'Daniel Smith', '1995-09-02', 'M', 'login195'),
+('user196', 26, 'Jennifer Smith', '1998-12-25', 'F', 'login196'),
+('user197', 31, 'Michael Smith', '1993-04-18', 'M', 'login197'),
+('user198', 28, 'Emily Snyder', '1996-08-10', 'F', 'login198'),
+('user199', 33, 'Matthew Spencer', '1991-12-02', 'M', 'login199');
+('user200', 28, 'Emily Brown', '1996-11-28', 'F', 'login200');
+
+INSERT INTO Login_details (Login_id, Login_pwd) VALUES
+('login001', 'password@001'),
+('login002', 'password@002'),
+('login003', 'password@003'),
+('login004', 'password@004'),
+('login005', 'password@005'),
+('login006', 'password@006'),
+('login007', 'password@007'),
+('login008', 'password@008'),
+('login009', 'password@009'),
+('login010', 'password@010'),
+('login011', 'password@011'),
+('login012', 'password@012'),
+('login013', 'password@013'),
+('login014', 'password@014'),
+('login015', 'password@015'),
+('login016', 'password@016'),
+('login017', 'password@017'),
+('login018', 'password@018'),
+('login019', 'password@019'),
+('login020', 'password@020'),
+('login021', 'password@021'),
+('login022', 'password@022'),
+('login023', 'password@023'),
+('login024', 'password@024'),
+('login025', 'password@025'),
+('login026', 'password@026'),
+('login027', 'password@027'),
+('login028', 'password@028'),
+('login029', 'password@029'),
+('login030', 'password@030'),
+('login031', 'password@031'),
+('login032', 'password@032'),
+('login033', 'password@033'),
+('login034', 'password@034'),
+('login035', 'password@035'),
+('login036', 'password@036'),
+('login037', 'password@037'),
+('login038', 'password@038'),
+('login039', 'password@039'),
+('login040', 'password@040'),
+('login041', 'password@041'),
+('login042', 'password@042'),
+('login043', 'password@043'),
+('login044', 'password@044'),
+('login045', 'password@045'),
+('login046', 'password@046'),
+('login047', 'password@047'),
+('login048', 'password@048'),
+('login049', 'password@049'),
+('login050', 'password@050'),
+('login051', 'password@051'),
+('login052', 'password@052'),
+('login053', 'password@053'),
+('login054', 'password@054'),
+('login055', 'password@055'),
+('login056', 'password@056'),
+('login057', 'password@057'),
+('login058', 'password@058'),
+('login059', 'password@059'),
+('login060', 'password@060'),
+('login061', 'password@061'),
+('login062', 'password@062'),
+('login063', 'password@063'),
+('login064', 'password@064'),
+('login065', 'password@065'),
+('login066', 'password@066'),
+('login067', 'password@067'),
+('login068', 'password@068'),
+('login069', 'password@069'),
+('login070', 'password@070'),
+('login071', 'password@071'),
+('login072', 'password@072'),
+('login073', 'password@073'),
+('login074', 'password@074'),
+('login075', 'password@075'),
+('login076', 'password@076'),
+('login077', 'password@077'),
+('login078', 'password@078'),
+('login079', 'password@079'),
+('login080', 'password@080'),
+('login081', 'password@081'),
+('login082', 'password@082'),
+('login083', 'password@083'),
+('login084', 'password@084'),
+('login085', 'password@085'),
+('login086', 'password@086'),
+('login087', 'password@087'),
+('login088', 'password@088'),
+('login089', 'password@089'),
+('login090', 'password@090'),
+('login091', 'password@091'),
+('login092', 'password@092'),
+('login093', 'password@093'),
+('login094', 'password@094'),
+('login095', 'password@095'),
+('login096', 'password@096'),
+('login097', 'password@097'),
+('login098', 'password@098'),
+('login099', 'password@099'),
+('login100', 'password@100'),
+('login101', 'password@101'),
+('login102', 'password@102'),
+('login103', 'password@103'),
+('login104', 'password@104'),
+('login105', 'password@105'),
+('login106', 'password@106'),
+('login107', 'password@107'),
+('login108', 'password@108'),
+('login109', 'password@109'),
+('login110', 'password@110'),
+('login111', 'password@111'),
+('login112', 'password@112'),
+('login113', 'password@113'),
+('login114', 'password@114'),
+('login115', 'password@115'),
+('login116', 'password@116'),
+('login117', 'password@117'),
+('login118', 'password@118'),
+('login119', 'password@119'),
+('login120', 'password@120'),
+('login121', 'password@121'),
+('login122', 'password@122'),
+('login123', 'password@123'),
+('login124', 'password@124'),
+('login125', 'password@125'),
+('login126', 'password@126'),
+('login127', 'password@127'),
+('login128', 'password@128'),
+('login129', 'password@129'),
+('login130', 'password@130'),
+('login131', 'password@131'),
+('login132', 'password@132'),
+('login133', 'password@133'),
+('login134', 'password@134'),
+('login135', 'password@135'),
+('login136', 'password@136'),
+('login137', 'password@137'),
+('login138', 'password@138'),
+('login139', 'password@139'),
+('login140', 'password@140'),
+('login141', 'password@141'),
+('login142', 'password@142'),
+('login143', 'password@143'),
+('login144', 'password@144'),
+('login145', 'password@145'),
+('login146', 'password@146'),
+('login147', 'password@147'),
+('login148', 'password@148'),
+('login149', 'password@149'),
+('login150', 'password@150'),
+('login151', 'password@151'),
+('login152', 'password@152'),
+('login153', 'password@153'),
+('login154', 'password@154'),
+('login155', 'password@155'),
+('login156', 'password@156'),
+('login157', 'password@157'),
+('login158', 'password@158'),
+('login159', 'password@159'),
+('login160', 'password@160'),
+('login161', 'password@161'),
+('login162', 'password@162'),
+('login163', 'password@163'),
+('login164', 'password@164'),
+('login165', 'password@165'),
+('login166', 'password@166'),
+('login167', 'password@167'),
+('login168', 'password@168'),
+('login169', 'password@169'),
+('login170', 'password@170'),
+('login171', 'password@171'),
+('login172', 'password@172'),
+('login173', 'password@173'),
+('login174', 'password@174'),
+('login175', 'password@175'),
+('login176', 'password@176'),
+('login177', 'password@177'),
+('login178', 'password@178'),
+('login179', 'password@179'),
+('login180', 'password@180'),
+('login181', 'password@181'),
+('login182', 'password@182'),
+('login183', 'password@183'),
+('login184', 'password@184'),
+('login185', 'password@185'),
+('login186', 'password@186'),
+('login187', 'password@187'),
+('login188', 'password@188'),
+('login189', 'password@189'),
+('login190', 'password@190'),
+('login191', 'password@191'),
+('login192', 'password@192'),
+('login193', 'password@193'),
+('login194', 'password@194'),
+('login195', 'password@195'),
+('login196', 'password@196'),
+('login197', 'password@197'),
+('login198', 'password@198'),
+('login199', 'password@199'),
+('login200', 'password@200'),
+('Admin@001','MODI@007'),
+('Admin@002','KING@017'),
+('Admin@003','QUEEN@777'),
+('Admin@004','JIMIT@004');
+
+INSERT INTO "Admin" (AID,A_NAME,LOGIN_ID) VALUES 
+(100,'NISHARG MODI','Admin@001'),
+(101,'MANAN PATEL','Admin@002'),
+(102,'KHUSHI VORA','Admin@003'),
+(103,'JIMIT MEHTA','Admin@004');
+
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 8);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 8);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 8);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('SL', 9);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('CC', 9);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('EC', 9);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 10);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 10);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 10);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 11);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 11);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 11);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 12);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 12);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 12);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('SL', 13);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('CC', 13);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('EC', 13);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 14);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 14);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 14);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 15);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 15);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 15);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 16);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 16);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 16);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('SL', 17);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('CC', 17);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('EC', 17);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 18);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 18);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 18);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 19);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 19);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 19);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('1A', 20);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('2A', 20);
+INSERT INTO Relation_TC (Class_id, TID) VALUES ('3A', 20);
+
+
+INSERT INTO Refund_data (PNR_no, Refund_amount, Departure_date)
+VALUES
+('PNR0013456', 2500.00, '2024-04-10'),
+('PNR0013457', 0.00, '2024-04-11'),
+('PNR0013458', 0.00, '2024-04-12'),
+('PNR0013459', 0.00, '2024-04-13'),
+('PNR0013460', 1200.00, '2024-04-14'),
+('PNR0013461', 0.00, '2024-04-15'),
+('PNR0013462', 2200.00, '2024-04-16'),
+('PNR0013463', 1700.00, '2024-04-17'),
+('PNR0013464', 1900.00, '2024-04-18'),
+('PNR0013465', 2300.00, '2024-04-19'),
+('PNR0013466', 2500.00, '2024-04-20'),
+('PNR0013467', 0.00, '2024-04-21'),
+('PNR0013468', 1800.00, '2024-04-22'),
+('PNR0013469', 2000.00, '2024-04-23'),
+('PNR0013470', 0.00, '2024-04-24'),
+('PNR0013471', 0.00, '2024-04-25'),
+('PNR0013472', 2200.00, '2024-04-26'),
+('PNR0013473', 1700.00, '2024-04-27'),
+('PNR0013474', 1900.00, '2024-04-28'),
+('PNR0013475', 2300.00, '2024-04-29'),
+('PNR0013476', 2500.00, '2024-04-30'),
+('PNR0013477', 0.00, '2024-05-01'),
+('PNR0013478', 1800.00, '2024-05-02'),
+('PNR0013479', 2000.00, '2024-05-03'),
+('PNR0013480', 0.00, '2024-05-04'),
+('PNR0013481', 0.00, '2024-05-05'),
+('PNR0013482', 2200.00, '2024-05-06'),
+('PNR0013483', 0.00, '2024-05-07');
+
+INSERT INTO Ticket_Reservation (PNR, Bookingstatus, Boarding_station, Destination_station, TID, Fare, From_date, Arrival_date, Userid,NumPassenger,TransactionID) VALUES
+('PNR0013456', 'Waitlist', 'Ahmedabad Junction', 'Vadodara Junction', 1, 2500.00, '2024-04-10', '2024-04-10', 'user001', 1, 'TXN001'),
+('PNR0013457', 'Confirmed', 'Vadodara Junction', 'Surat Railway Station', 2, 1500.00, '2024-04-11', '2024-04-11', 'user002', 2, 'TXN002'),
+('PNR0013458', 'Confirmed', 'Surat Railway Station', 'Rajkot Junction', 3, 1800.00, '2024-04-12', '2024-04-12', 'user003', 3, 'TXN003'),
+('PNR0013459', 'Confirmed', 'Rajkot Junction', 'Bhavnagar Terminus', 4, 2000.00, '2024-04-13', '2024-04-13', 'user004', 4, 'TXN004'),
+('PNR0013460', 'Waitlist', 'Bhavnagar Terminus', 'Junagadh Junction', 5, 1200.00, '2024-04-14', '2024-04-14', 'user005', 5, 'TXN005'),
+('PNR0013461', 'Confirmed', 'Junagadh Junction', 'Valsad Railway Station', 1, 3000.00, '2024-04-15', '2024-04-15', 'user006', 6, 'TXN006'),
+('PNR0013462', 'Waitlist', 'Valsad Railway Station', 'Anand Junction', 2, 2200.00, '2024-04-16', '2024-04-16', 'user007', 1, 'TXN007'),
+('PNR0013463', 'Confirmed', 'Anand Junction', 'Surendranagar Junction', 3, 1700.00, '2024-04-17', '2024-04-17', 'user008', 2, 'TXN008'),
+('PNR0013464', 'Waitlist', 'Surendranagar Junction', 'Jamnagar Railway Station', 4, 1900.00, '2024-04-18', '2024-04-18', 'user009', 3, 'TXN009'),
+('PNR0013465', 'Confirmed', 'Jamnagar Railway Station', 'Ahmedabad Junction', 5, 2300.00, '2024-04-19', '2024-04-19', 'user010', 4, 'TXN010'),
+('PNR0013466', 'Confirmed', 'Ahmedabad Junction', 'Vadodara Junction', 1, 2500.00, '2024-04-20', '2024-04-20', 'user011', 5, 'TXN011'),
+('PNR0013467', 'Confirmed', 'Vadodara Junction', 'Surat Railway Station', 2, 1500.00, '2024-04-21', '2024-04-21', 'user012', 6, 'TXN012'),
+('PNR0013468', 'Waitlist', 'Surat Railway Station', 'Rajkot Junction', 3, 1800.00, '2024-04-22', '2024-04-22', 'user013', 1, 'TXN013'),
+('PNR0013469', 'Waitlist', 'Rajkot Junction', 'Bhavnagar Terminus', 4, 2000.00, '2024-04-23', '2024-04-23', 'user014', 2, 'TXN014'),
+('PNR0013470', 'Confirmed', 'Bhavnagar Terminus', 'Junagadh Junction', 5, 1200.00, '2024-04-24', '2024-04-24', 'user015', 3, 'TXN015'),
+('PNR0013471', 'Waitlist', 'Junagadh Junction', 'Valsad Railway Station', 1, 3000.00, '2024-04-25', '2024-04-25', 'user016', 4, 'TXN016'),
+('PNR0013472', 'Confirmed', 'Valsad Railway Station', 'Anand Junction', 2, 2200.00, '2024-04-26', '2024-04-26', 'user017', 5, 'TXN017'),
+('PNR0013473', 'Confirmed', 'Anand Junction', 'Surendranagar Junction', 3, 1700.00, '2024-04-27', '2024-04-27', 'user018', 6, 'TXN018'),
+('PNR0013474', 'Confirmed', 'Surendranagar Junction', 'Jamnagar Railway Station', 4, 1900.00, '2024-04-28', '2024-04-28', 'user019', 1, 'TXN019'),
+('PNR0013475', 'Waitlist', 'Jamnagar Railway Station', 'Ahmedabad Junction', 5, 2300.00, '2024-04-29', '2024-04-29', 'user020', 2, 'TXN020'),
+('PNR0013476', 'Waitlist', 'Ahmedabad Junction', 'Vadodara Junction', 1, 2500.00, '2024-04-30', '2024-04-30', 'user021', 3, 'TXN021'),
+('PNR0013477', 'Confirmed', 'Vadodara Junction', 'Surat Railway Station', 2, 1500.00, '2024-05-01', '2024-05-01', 'user022', 4, 'TXN022'),
+('PNR0013478', 'Waitlist', 'Surat Railway Station', 'Rajkot Junction', 3, 1800.00, '2024-05-02', '2024-05-02', 'user023', 5, 'TXN023'),
+('PNR0013479', 'Confirmed', 'Rajkot Junction', 'Bhavnagar Terminus', 4, 2000.00, '2024-05-03', '2024-05-03', 'user024', 6, 'TXN024'),
+('PNR0013480', 'Confirmed', 'Bhavnagar Terminus', 'Junagadh Junction', 5, 1200.00, '2024-05-04', '2024-05-04', 'user025', 1, 'TXN025'),
+('PNR0013481', 'Confirmed', 'Junagadh Junction', 'Valsad Railway Station', 1, 3000.00, '2024-05-05', '2024-05-05', 'user026', 2, 'TXN026'),
+('PNR0013482', 'Waitlist', 'Valsad Railway Station', 'Anand Junction', 2, 2200.00, '2024-05-06', '2024-05-06', 'user027', 3, 'TXN027'),
+('PNR0013483', 'Confirmed', 'Anand Junction', 'Surendranagar Junction', 3, 1700.00, '2024-05-07', '2024-05-07', 'user018', 4, 'TXN028'),
+('PNR0013484', 'Waitlist', 'Surendranagar Junction', 'Jamnagar Railway Station', 4, 1900.00, '2024-05-08', '2024-05-08', 'user029', 5, 'TXN029'),
+('PNR0013485', 'Confirmed', 'Jamnagar Railway Station', 'Ahmedabad Junction', 5, 2300.00, '2024-05-09', '2024-05-09', 'user030', 6, 'TXN030'),
+('PNR0013486', 'Waitlist', 'Ahmedabad Junction', 'Vadodara Junction', 1, 2500.00, '2024-05-10', '2024-05-10', 'user031', 1, 'TXN031'),
+('PNR0013487', 'Confirmed', 'Vadodara Junction', 'Surat Railway Station', 2, 1500.00, '2024-05-11', '2024-05-11', 'user032', 2, 'TXN032'),
+('PNR0013488', 'Waitlist', 'Surat Railway Station', 'Rajkot Junction', 3, 1800.00, '2024-05-12', '2024-05-12', 'user033', 3, 'TXN033'),
+('PNR0013489', 'Confirmed', 'Rajkot Junction', 'Bhavnagar Terminus', 4, 2000.00, '2024-05-13', '2024-05-13', 'user034', 4, 'TXN034'),
+('PNR0013490', 'Waitlist', 'Bhavnagar Terminus', 'Junagadh Junction', 5, 1200.00, '2024-05-14', '2024-05-14', 'user035', 5, 'TXN035'),
+('PNR0013491', 'Confirmed', 'Junagadh Junction', 'Valsad Railway Station', 1, 3000.00, '2024-05-15', '2024-05-15', 'user036', 6, 'TXN036'),
+('PNR0013492', 'Waitlist', 'Valsad Railway Station', 'Anand Junction', 2, 2200.00, '2024-05-16', '2024-05-16', 'user037', 1, 'TXN037'),
+('PNR0013493', 'Confirmed', 'Anand Junction', 'Surendranagar Junction', 3, 1700.00, '2024-05-17', '2024-05-17', 'user038', 2, 'TXN038'),
+('PNR0013494', 'Waitlist', 'Surendranagar Junction', 'Jamnagar Railway Station', 4, 1900.00, '2024-05-18', '2024-05-18', 'user039', 3, 'TXN039'),
+('PNR0013495', 'Confirmed', 'Jamnagar Railway Station', 'Ahmedabad Junction', 5, 2300.00, '2024-05-19', '2024-05-19', 'user040', 4, 'TXN040'),
+('PNR0013496', 'Waitlist', 'Ahmedabad Junction', 'Vadodara Junction', 1, 2500.00, '2024-05-20', '2024-05-20', 'user041', 5, 'TXN041'),
+('PNR0013497', 'Confirmed', 'Vadodara Junction', 'Surat Railway Station', 2, 1500.00, '2024-05-21', '2024-05-21', 'user042', 6, 'TXN042'),
+('PNR0013498', 'Waitlist', 'Surat Railway Station', 'Rajkot Junction', 3, 1800.00, '2024-05-22', '2024-05-22', 'user043', 1, 'TXN043'),
+('PNR0013499', 'Confirmed', 'Rajkot Junction', 'Bhavnagar Terminus', 4, 2000.00, '2024-05-23', '2024-05-23', 'user044', 2, 'TXN044'),
+('PNR0013500', 'Waitlist', 'Bhavnagar Terminus', 'Junagadh Junction', 5, 1200.00, '2024-05-24', '2024-05-24', 'user045', 3, 'TXN045'),
+('PNR0013501', 'Confirmed', 'Junagadh Junction', 'Valsad Railway Station', 1, 3000.00, '2024-05-25', '2024-05-25', 'user046', 4, 'TXN046'),
+('PNR0013502', 'Waitlist', 'Valsad Railway Station', 'Anand Junction', 2, 2200.00, '2024-05-26', '2024-05-26', 'user047', 5, 'TXN047'),
+('PNR0013503', 'Confirmed', 'Anand Junction', 'Surendranagar Junction', 3, 1700.00, '2024-05-27', '2024-05-27', 'user048', 6, 'TXN048'),
+('PNR0013504', 'Waitlist', 'Surendranagar Junction', 'Jamnagar Railway Station', 4, 1900.00, '2024-05-28', '2024-05-28', 'user049', 1, 'TXN049'),
+('PNR0013505', 'Confirmed', 'Jamnagar Railway Station', 'Ahmedabad Junction', 5, 2300.00, '2024-05-29', '2024-05-29', 'user050', 2, 'TXN050');
+
+INSERT INTO Transactiondetails (TRANSACTION_ID,AMOUNT,PAYMENT_TYPE,UPI_ID,CARD_NUMBER,CVV,EXPIRY_DATE) VALUES
+('TXN001', 2500.00, 'UPI', 'user001@upi', NULL, NULL, NULL),
+('TXN002', 1500.00, 'Card', NULL, '1234567890123456', '123', '05/25'),
+('TXN003', 1800.00, 'UPI', 'user003@upi', NULL, NULL, NULL),
+('TXN004', 2000.00, 'Card', NULL, '2345678901234567', '456', '06/25'),
+('TXN005', 1200.00, 'UPI', 'user005@upi', NULL, NULL, NULL),
+('TXN006', 3000.00, 'Card', NULL, '3456789012345678', '789', '07/25'),
+('TXN007', 2200.00, 'UPI', 'user007@upi', NULL, NULL, NULL),
+('TXN008', 1700.00, 'Card', NULL, '4567890123456789', '012', '08/25'),
+('TXN009', 1900.00, 'UPI', 'user009@upi', NULL, NULL, NULL),
+('TXN010', 2300.00, 'Card', NULL, '5678901234567890', '345', '09/25'),
+('TXN011', 2500.00, 'UPI', 'user011@upi', NULL, NULL, NULL),
+('TXN012', 1500.00, 'Card', NULL, '6789012345678901', '678', '10/25'),
+('TXN013', 1800.00, 'UPI', 'user013@upi', NULL, NULL, NULL),
+('TXN014', 2000.00, 'Card', NULL, '7890123456789012', '901', '11/25'),
+('TXN015', 1200.00, 'UPI', 'user015@upi', NULL, NULL, NULL),
+('TXN016', 3000.00, 'Card', NULL, '8901234567890123', '234', '12/25'),
+('TXN017', 2200.00, 'UPI', 'user017@upi', NULL, NULL, NULL),
+('TXN018', 1700.00, 'Card', NULL, '9012345678901234', '567', '01/26'),
+('TXN019', 1900.00, 'UPI', 'user019@upi', NULL, NULL, NULL),
+('TXN020', 2300.00, 'Card', NULL, '0123456789012345', '890', '02/26'),
+('TXN021', 2500.00, 'UPI', 'user021@upi', NULL, NULL, NULL),
+('TXN022', 1500.00, 'Card', NULL, '1234567890123456', '123', '03/26'),
+('TXN023', 1800.00, 'UPI', 'user023@upi', NULL, NULL, NULL),
+('TXN024', 2000.00, 'Card', NULL, '2345678901234567', '456', '04/26'),
+('TXN025', 1200.00, 'UPI', 'user025@upi', NULL, NULL, NULL),
+('TXN026', 3000.00, 'Card', NULL, '3456789012345678', '789', '05/26'),
+('TXN027', 2200.00, 'UPI', 'user027@upi', NULL, NULL, NULL),
+('TXN028', 1700.00, 'Card', NULL, '4567890123456789', '012', '06/26'),
+('TXN029', 1900.00, 'UPI', 'user029@upi', NULL, NULL, NULL),
+('TXN030', 2300.00, 'Card', NULL, '5678901234567890', '345', '07/26'),
+('TXN031', 2500.00, 'UPI', 'user031@upi', NULL, NULL, NULL),
+('TXN032', 1500.00, 'Card', NULL, '6789012345678901', '678', '08/26'),
+('TXN033', 1800.00, 'UPI', 'user033@upi', NULL, NULL, NULL),
+('TXN034', 2000.00, 'Card', NULL, '7890123456789012', '901', '09/26'),
+('TXN035', 1200.00, 'UPI', 'user035@upi', NULL, NULL, NULL),
+('TXN036', 3000.00, 'Card', NULL, '8901234567890123', '234', '10/26'),
+('TXN037', 2200.00, 'UPI', 'user037@upi', NULL, NULL, NULL),
+('TXN038', 1700.00, 'Card', NULL, '9012345678901234', '567', '11/26'),
+('TXN039', 1900.00, 'UPI', 'user039@upi', NULL, NULL, NULL),
+('TXN040', 2300.00, 'Card', NULL, '0123456789012345', '890', '12/26'),
+('TXN041', 2500.00, 'UPI', 'user041@upi', NULL, NULL, NULL),
+('TXN042', 1500.00, 'Card', NULL, '1234567890123456', '123', '01/27'),
+('TXN043', 1800.00, 'UPI', 'user043@upi', NULL, NULL, NULL),
+('TXN044', 2000.00, 'Card', NULL, '2345678901234567', '456', '02/27'),
+('TXN045', 1200.00, 'UPI', 'user045@upi', NULL, NULL, NULL),
+('TXN046', 3000.00, 'Card', NULL, '3456789012345678', '789', '03/27'),
+('TXN047', 2200.00, 'UPI', 'user047@upi', NULL, NULL, NULL),
+('TXN048', 1700.00, 'Card', NULL, '4567890123456789', '012', '04/27'),
+('TXN049', 1900.00, 'UPI', 'user049@upi', NULL, NULL, NULL),
+('TXN050', 2300.00, 'Card', NULL, '5678901234567890', '345', '05/27');
+
+
+INSERT INTO Passenger (PNR,Seat_no, Coach_no, TID, P_name, Age, Phone_number, Email, Sex, DOB,item_code) VALUES
+('PNR0013471', 51, 'C', 10, 'Madison Martinez', 22, '123-456-7890', 'madison.martinez@example.com', 'F', '2002-10-20', 'I005'),
+('PNR0013472', 52, 'E', 6, 'Sebastian Lopez', 31, '234-567-8901', 'sebastian.lopez@example.com', 'M', '1993-05-05', 'I052'),
+('PNR0013472', 53, 'B', 6, 'Grace Smith', 36, '345-678-9012', 'grace.smith@example.com', 'F', '1988-10-10', 'I053'),
+('PNR0013472', 54, 'D', 6, 'William Rodriguez', 47, '456-789-0123', 'william.rodriguez@example.com', 'M', '1977-03-15', 'I054'),
+('PNR0013472', 55, 'F', 6, 'Emily Garcia', 58, '567-890-1234', 'emily.garcia@example.com', 'F', '1966-08-20', 'I055'),
+('PNR0013473', 56, 'A', 15, 'Jayden Davis', 24, '678-901-2345', 'jayden.davis@example.com', 'M', '2000-01-30', 'I056'),
+('PNR0013473', 57, 'E', 15, 'Ariana Martinez', 35, '789-012-3456', 'ariana.martinez@example.com', 'F', '1989-06-20', 'I057'),
+('PNR0013473', 58, 'B', 15, 'Daniel Wilson', 46, '890-123-4567', 'daniel.wilson@example.com', 'M', '1978-11-25', 'I058'),
+('PNR0013474', 59, 'A', 4, 'Mia Lee', 21, '901-234-5678', 'mia.lee@example.com', 'F', '2003-04-10', 'I059'),
+('PNR0013475', 60, 'F', 20, 'Logan Brown', 25, '012-345-6789', 'logan.brown@example.com', 'M', '1999-09-25', 'I060'),
+('PNR0013475', 61, 'D', 20, 'Ava Anderson', 38, '123-456-7890', 'ava.anderson@example.com', 'F', '1986-02-10', 'I061'),
+('PNR0013476', 62, 'D', 12, 'Noah Hernandez', 27, '234-567-8901', 'noah.hernandez@example.com', 'M', '1994-07-05', 'I062'),
+('PNR0013476', 63, 'E', 12, 'Lily Wilson', 34, '345-678-9012', 'lily.wilson@example.com', 'F', '1988-12-20', 'I063'),
+('PNR0013476', 64, 'B', 12, 'Michael Garcia', 43, '456-789-0123', 'michael.garcia@example.com', 'M', '1978-05-05', 'I064'),
+('PNR0013477', 65, 'A', 9, 'Aiden Brown', 23, '567-890-1234', 'aiden.brown@example.com', 'M', '2001-10-20', 'I065'),
+('PNR0013477', 66, 'B', 9, 'Evelyn Taylor', 36, '678-901-2345', 'evelyn.taylor@example.com', 'F', '1988-05-05', 'I066'),
+('PNR0013477', 67, 'E', 9, 'James Davis', 41, '789-012-3456', 'james.davis@example.com', 'M', '1983-06-20', 'I067'),
+('PNR0013477', 68, 'F', 9, 'Charlotte Lee', 52, '890-123-4567', 'charlotte.lee@example.com', 'F', '1971-02-10', 'I068'),
+('PNR0013477', 69, 'C', 9, 'William Brown', 63, '901-234-5678', 'william.brown@example.com', 'M', '1958-07-25', 'I069'),
+('PNR0013478', 70, 'C', 16, 'Mason Martinez', 28, '012-345-6789', 'mason.martinez@example.com', 'M', '1996-12-30', 'I070'),
+('PNR0013479', 71, 'A', 5, 'Harper Lee', 32, '123-456-7890', 'harper.lee@example.com', 'F', '1992-01-10', 'I071'),
+('PNR0013479', 72, 'D', 5, 'Oliver Martinez', 39, '234-567-8901', 'oliver.martinez@example.com', 'M', '1985-06-25', 'I072'),
+('PNR0013479', 73, 'B', 5, 'Ella Johnson', 48, '345-678-9012', 'ella.johnson@example.com', 'F', '1976-11-10', 'I073'),
+('PNR0013479', 74, 'F', 5, 'Ethan Anderson', 57, '456-789-0123', 'ethan.anderson@example.com', 'M', '1967-04-25', 'I074'),
+('PNR0013480', 75, 'C', 1, 'Aria Hernandez', 24, '567-890-1234', 'aria.hernandez@example.com', 'F', '2000-03-20', 'I075'),
+('PNR0013481', 76, 'F', 19, 'Lucas White', 37, '678-901-2345', 'lucas.white@example.com', 'M', '1987-07-05', 'I076'),
+('PNR0013481', 77, 'D', 19, 'Chloe Garcia', 40, '789-012-3456', 'chloe.garcia@example.com', 'F', '1984-12-20', 'I077'),
+('PNR0013481', 78, 'C', 19, 'Alexander Smith', 51, '890-123-4567', 'alexander.smith@example.com', 'M', '1973-05-25', 'I078'),
+('PNR0013481', 79, 'B', 19, 'Emily Rodriguez', 62, '901-234-5678', 'emily.rodriguez@example.com', 'F', '1961-08-10', 'I079'),
+('PNR0013482', 80, 'E', 4, 'Liam Johnson', 21, '012-345-6789', 'liam.johnson@example.com', 'M', '2003-04-15', 'I080'),
+('PNR0013483', 81, 'A', 14, 'Ava Wilson', 27, '123-456-7890', 'ava.wilson@example.com', 'F', '1997-09-30', 'I081'),
+('PNR0013483', 82, 'F', 14, 'Elijah Martinez', 38, '234-567-8901', 'elijah.martinez@example.com', 'M', '1986-02-15', 'I082'),
+('PNR0013483', 83, 'B', 14, 'Mia Brown', 47, '345-678-9012', 'mia.brown@example.com', 'F', '1977-07-10', 'I083'),
+('PNR0013484', 84, 'C', 17, 'Oliver Garcia', 23, '456-789-0123', 'oliver.garcia@example.com', 'M', '2001-12-20', 'I084'),
+('PNR0013485', 85, 'C', 3, 'Amelia Smith', 32, '567-890-1234', 'amelia.smith@example.com', 'F', '1992-07-05', 'I085'),
+('PNR0013486', 86, 'D', 6, 'Ethan Johnson', 25, '678-901-2345', 'ethan.johnson@example.com', 'M', '1999-12-30', 'I086'),
+('PNR0013486', 87, 'F', 6, 'Sophia Lee', 36, '789-012-3456', 'sophia.lee@example.com', 'F', '1988-05-15', 'I087'),
+('PNR0013486', 88, 'B', 6, 'Mason Anderson', 45, '890-123-4567', 'mason.anderson@example.com', 'M', '1979-10-20', 'I088'),
+('PNR0013487', 89, 'A', 18, 'Isabella Martinez', 21, '901-234-5678', 'isabella.martinez@example.com', 'F', '2003-05-25', 'I089'),
+('PNR0013488', 90, 'D', 2, 'Liam Brown', 29, '012-345-6789', 'liam.brown@example.com', 'M', '1995-10-10', 'I090'),
+('PNR0013488', 91, 'E', 2, 'Charlotte Taylor', 32, '123-456-7890', 'charlotte.taylor@example.com', 'F', '1992-03-25', 'I091'),
+('PNR0013488', 92, 'B', 2, 'William Johnson', 43, '234-567-8901', 'william.johnson@example.com', 'M', '1978-08-10', 'I092'),
+('PNR0013489', 93, 'C', 5, 'Olivia Lee', 24, '345-678-9012', 'olivia.lee@example.com', 'F', '2000-01-30', 'I093'),
+('PNR0013489', 94, 'A', 5, 'Benjamin Brown', 35, '456-789-0123', 'benjamin.brown@example.com', 'M', '1989-04-15', 'I094'),
+('PNR0013489', 95, 'E', 5, 'Chloe Rodriguez', 48, '567-890-1234', 'chloe.rodriguez@example.com', 'F', '1976-09-30', 'I095'),
+('PNR0013490', 96, 'D', 7, 'Lucas Lee', 22, '678-901-2345', 'lucas.lee@example.com', 'M', '2002-11-05', 'I096'),
+('PNR0013490', 97, 'F', 7, 'Avery Martinez', 31, '789-012-3456', 'avery.martinez@example.com', 'F', '1993-04-20', 'I097'),
+('PNR0013490', 98, 'B', 7, 'Daniel Brown', 42, '890-123-4567', 'daniel.brown@example.com', 'M', '1982-09-15', 'I098'),
+('PNR0013491', 99, 'A', 11, 'Harper Johnson', 27, '901-234-5678', 'harper.johnson@example.com', 'F', '1997-01-30', 'I099'),
+('PNR0013491', 100, 'E', 11, 'Logan Garcia', 38, '012-345-6789', 'logan.garcia@example.com', 'M', '1986-06-15', 'I010'),
+('PNR0013491', 101, 'B', 11, 'Sophia Smith', 47, '123-456-7890', 'sophia.smith@example.com', 'F', '1977-11-10', 'I001'),
+('PNR0013491', 102, 'E', 11, 'Ethan Davis', 58, '234-567-8901', 'ethan.davis@example.com', 'M', '1966-04-25', 'I002'),
+('PNR0013492', 103, 'F', 20, 'Aiden Rodriguez', 22, '345-678-9012', 'aiden.rodriguez@example.com', 'M', '2002-05-20', 'I003'),
+('PNR0013492', 104, 'B', 20, 'Charlotte Martinez', 35, '456-789-0123', 'charlotte.martinez@example.com', 'F', '1989-10-05', 'I004'),
+('PNR0013492', 105, 'D', 20, 'Michael Smith', 42, '567-890-1234', 'michael.smith@example.com', 'M', '1983-03-20', 'I005'),
+('PNR0013493', 106, 'C', 10, 'Ava Davis', 29, '678-901-2345', 'ava.davis@example.com', 'F', '1995-08-05', 'I006'),
+('PNR0013493', 107, 'F', 10, 'Noah Brown', 32, '789-012-3456', 'noah.brown@example.com', 'M', '1992-01-20', 'I007'),
+('PNR0013493', 108, 'D', 10, 'Emily Taylor', 43, '890-123-4567', 'emily.taylor@example.com', 'F', '1978-06-05', 'I008'),
+('PNR0013493', 109, 'B', 10, 'James Garcia', 54, '901-234-5678', 'james.garcia@example.com', 'M', '1969-11-20', 'I009'),
+('PNR0013494', 110, 'E', 16, 'Emma Johnson', 24, '012-345-6789', 'emma.johnson@example.com', 'F', '2000-02-25', 'I010'),
+('PNR0013494', 111, 'C', 16, 'Ethan Hernandez', 31, '123-456-7890', 'ethan.hernandez@example.com', 'M', '1993-07-10', 'I011'),
+('PNR0013494', 112, 'A', 16, 'Sophia Smith', 46, '234-567-8901', 'sophia.smith@example.com', 'F', '1978-12-25', 'I012'),
+('PNR0013495', 113, 'B', 14, 'Elijah Taylor', 23, '345-678-9012', 'elijah.taylor@example.com', 'M', '2001-11-30', 'I013'),
+('PNR0013495', 114, 'C', 14, 'Avery Johnson', 34, '456-789-0123', 'avery.johnson@example.com', 'F', '1988-04-15', 'I014'),
+('PNR0013495', 115, 'F', 14, 'Olivia Brown', 47, '567-890-1234', 'olivia.brown@example.com', 'F', '1977-09-30', 'I015'),
+('PNR0013496', 116, 'D', 3, 'Logan Wilson', 22, '678-901-2345', 'logan.wilson@example.com', 'M', '2002-10-05', 'I016'),
+('PNR0013496', 117, 'C', 3, 'Harper Smith', 35, '789-012-3456', 'harper.smith@example.com', 'F', '1989-03-20', 'I017'),
+('PNR0013496', 118, 'E', 3, 'Ethan Johnson', 40, '890-123-4567', 'ethan.johnson@example.com', 'M', '1984-08-05', 'I018'),
+('PNR0013496', 119, 'B', 3, 'Sophia Davis', 51, '901-234-5678', 'sophia.davis@example.com', 'F', '1973-01-20', 'I019'),
+('PNR0013497', 120, 'F', 11, 'Olivia Wilson', 25, '012-345-6789', 'olivia.wilson@example.com', 'F', '1999-04-25', 'I020'),
+('PNR0013497', 121, 'B', 11, 'James Davis', 32, '123-456-7890', 'james.davis@example.com', 'M', '1992-08-10', 'I021'),
+('PNR0013497', 122, 'E', 11, 'Mia Taylor', 47, '234-567-8901', 'mia.taylor@example.com', 'F', '1977-12-25', 'I022'),
+('PNR0013498', 123, 'C', 20, 'Aiden Garcia', 29, '345-678-9012', 'aiden.garcia@example.com', 'M', '1995-06-10', 'I023'),
+('PNR0013498', 124, 'D', 20, 'Charlotte White', 36, '456-789-0123', 'charlotte.white@example.com', 'F', '1988-11-25', 'I024'),
+('PNR0013498', 125, 'B', 20, 'Ethan Smith', 49, '567-890-1234', 'ethan.smith@example.com', 'M', '1975-04-10', 'I025'),
+('PNR0013499', 126, 'F', 19, 'Evelyn Smith', 23, '678-901-2345', 'evelyn.smith@example.com', 'F', '2001-03-25', 'I026'),
+('PNR0013499', 127, 'A', 19, 'Alexander Brown', 34, '789-012-3456', 'alexander.brown@example.com', 'M', '1988-08-10', 'I027'),
+('PNR0013499', 128, 'C', 19, 'Sophia Wilson', 41, '890-123-4567', 'sophia.wilson@example.com', 'F', '1983-01-25', 'I028'),
+('PNR0013499', 129, 'B', 19, 'Mia Davis', 54, '901-234-5678', 'mia.davis@example.com', 'F', '1969-06-10', 'I029'),
+('PNR0013500', 130, 'D', 3, 'Oliver Taylor', 22, '012-345-6789', 'oliver.taylor@example.com', 'M', '2002-11-20', 'I030'),
+('PNR0013500', 131, 'B', 3, 'Emma Johnson', 33, '123-456-7890', 'emma.johnson@example.com', 'F', '1989-04-05', 'I031'),
+('PNR0013500', 132, 'C', 3, 'James Rodriguez', 44, '234-567-8901', 'james.rodriguez@example.com', 'M', '1978-09-20', 'I032'),
+('PNR0013500', 133, 'E', 3, 'Ava White', 55, '345-678-9012', 'ava.white@example.com', 'F', '1968-02-05', 'I033'),
+('PNR0013501', 134, 'F', 10, 'Liam Wilson', 26, '456-789-0123', 'liam.wilson@example.com', 'M', '1998-07-10', 'I034'),
+('PNR0013501', 135, 'C', 10, 'Emma Hernandez', 39, '567-890-1234', 'emma.hernandez@example.com', 'F', '1985-12-25', 'I035'),
+('PNR0013501', 136, 'D', 10, 'Noah Garcia', 40, '678-901-2345', 'noah.garcia@example.com', 'M', '1984-05-10', 'I036'),
+('PNR0013502', 137, 'B', 11, 'Sophia Martinez', 25, '789-012-3456', 'sophia.martinez@example.com', 'F', '1999-10-20', 'I037'),
+('PNR0013502', 138, 'C', 11, 'Liam Johnson', 34, '890-123-4567', 'liam.johnson@example.com', 'M', '1988-03-05', 'I038'),
+('PNR0013502', 139, 'F', 11, 'Olivia Davis', 47, '901-234-5678', 'olivia.davis@example.com', 'F', '1977-08-20', 'I039');
+
+INSERT INTO Meal (Item_no, Item_name, Preference, Price_INR) VALUES
+('I001', 'Veg Biryani', 'Vegetarian', 150),
+('I002', 'Chicken Biryani', 'Non-Vegetarian', 200),
+('I003', 'Masala Dosa', 'Vegetarian', 80),
+('I004', 'Egg Curry', 'Non-Vegetarian', 120),
+('I005', 'Puri Bhaji', 'Vegetarian', 60),
+('I006', 'Samosa', 'Vegetarian', 20),
+('I007', 'Paneer Tikka', 'Vegetarian', 180),
+('I008', 'Fish Curry', 'Non-Vegetarian', 220),
+('I009', 'Chole Bhature', 'Vegetarian', 100),
+('I010', 'Mutton Biryani', 'Non-Vegetarian', 250),
+('I011', 'Idli Sambhar', 'Vegetarian', 70),
+('I012', 'Butter Chicken', 'Non-Vegetarian', 230),
+('I013', 'Aloo Paratha', 'Vegetarian', 40),
+('I014', 'Fish Fry', 'Non-Vegetarian', 180),
+('I015', 'Rajma Chawal', 'Vegetarian', 90),
+('I016', 'Pulao', 'Vegetarian', 120),
+('I017', 'Kebab', 'Non-Vegetarian', 200),
+('I018', 'Palak Paneer', 'Vegetarian', 160),
+('I019', 'Chicken Curry', 'Non-Vegetarian', 210),
+('I020', 'Aloo Tikki', 'Vegetarian', 50),
+('I021', 'Tandoori Roti', 'Vegetarian', 15),
+('I022', 'Egg Fried Rice', 'Non-Vegetarian', 140),
+('I023', 'Bhindi Masala', 'Vegetarian', 80),
+('I024', 'Chicken Tikka', 'Non-Vegetarian', 190),
+('I025', 'Vegetable Pulao', 'Vegetarian', 110),
+('I026', 'Chicken Korma', 'Non-Vegetarian', 220),
+('I027', 'Vegetable Biryani', 'Vegetarian', 130),
+('I028', 'Pav Bhaji', 'Vegetarian', 70),
+('I029', 'Matar Paneer', 'Vegetarian', 140),
+('I030', 'Chicken Fried Rice', 'Non-Vegetarian', 160),
+('I031', 'Dal Tadka', 'Vegetarian', 80),
+('I032', 'Egg Roll', 'Non-Vegetarian', 50),
+('I033', 'Mushroom Curry', 'Vegetarian', 120),
+('I034', 'Lamb Curry', 'Non-Vegetarian', 240),
+('I035', 'Vada Pav', 'Vegetarian', 25),
+('I036', 'Paneer Butter Masala', 'Vegetarian', 200),
+('I037', 'Prawn Curry', 'Non-Vegetarian', 250),
+('I038', 'Vegetable Fried Rice', 'Vegetarian', 140),
+('I039', 'Beef Biryani', 'Non-Vegetarian', 280),
+('I040', 'Gobi Manchurian', 'Vegetarian', 100),
+('I041', 'Chicken 65', 'Non-Vegetarian', 180),
+('I042', 'Jeera Rice', 'Vegetarian', 60),
+('I043', 'Schezwan Noodles', 'Vegetarian', 130),
+('I044', 'Prawn Fry', 'Non-Vegetarian', 210),
+('I045', 'Aloo Gobi', 'Vegetarian', 70),
+('I046', 'Tandoori Chicken', 'Non-Vegetarian', 220),
+('I047', 'Vegetable Manchurian', 'Vegetarian', 110),
+('I048', 'Fish Tikka', 'Non-Vegetarian', 190),
+('I049', 'Pasta', 'Vegetarian', 150),
+('I050', 'Chana Masala', 'Vegetarian', 80);
+('I051', 'Kadai Paneer', 'Vegetarian', 180),
+('I052', 'Chicken Shawarma', 'Non-Vegetarian', 180),
+('I053', 'Bhel Puri', 'Vegetarian', 40),
+('I054', 'Mutton Curry', 'Non-Vegetarian', 250),
+('I055', 'Biryani Rice', 'Vegetarian', 90),
+('I056', 'Chicken Lollipop', 'Non-Vegetarian', 200),
+('I057', 'Ghee Rice', 'Vegetarian', 80),
+('I058', 'Chicken Biryani Rice', 'Non-Vegetarian', 220),
+('I059', 'Mango Lassi', 'Vegetarian', 60),
+('I060', 'Chicken Kebab', 'Non-Vegetarian', 190),
+('I061', 'Mushroom Biryani', 'Vegetarian', 130),
+('I062', 'Chicken Curry Rice', 'Non-Vegetarian', 240),
+('I063', 'Cabbage Manchurian', 'Vegetarian', 120),
+('I064', 'Fish Fry Rice', 'Non-Vegetarian', 230),
+('I065', 'Aloo Matar', 'Vegetarian', 70),
+('I066', 'Chicken Handi', 'Non-Vegetarian', 260),
+('I067', 'Mixed Vegetable Curry', 'Vegetarian', 100),
+('I068', 'Egg Bhurji', 'Non-Vegetarian', 70),
+('I069', 'Shahi Paneer', 'Vegetarian', 190),
+('I070', 'Chicken Biryani Masala', 'Non-Vegetarian', 230),
+('I071', 'Chilli Chicken', 'Non-Vegetarian', 180),
+('I072', 'Dahi Vada', 'Vegetarian', 50),
+('I073', 'Chicken Dum Biryani', 'Non-Vegetarian', 250),
+('I074', 'Puliyogare', 'Vegetarian', 80),
+('I075', 'Lemon Rice', 'Vegetarian', 70),
+('I076', 'Fish Curry Rice', 'Non-Vegetarian', 240),
+('I077', 'Vegetable Cutlet', 'Vegetarian', 60),
+('I078', 'Tawa Paneer', 'Vegetarian', 200),
+('I079', 'Chicken Do Pyaza', 'Non-Vegetarian', 220),
+('I080', 'Korma', 'Vegetarian', 100),
+('I081', 'Chicken Wings', 'Non-Vegetarian', 190),
+('I082', 'Veg Fried Rice', 'Vegetarian', 110),
+('I083', 'Egg Masala', 'Non-Vegetarian', 120),
+('I084', 'Dum Aloo', 'Vegetarian', 90),
+('I085', 'Chicken Noodles', 'Non-Vegetarian', 170),
+('I086', 'Malai Kofta', 'Vegetarian', 160),
+('I087', 'Tandoori Fish', 'Non-Vegetarian', 210),
+('I088', 'Chapati', 'Vegetarian', 20),
+('I089', 'Chicken Roll', 'Non-Vegetarian', 150),
+('I090', 'Kadhi Pakora', 'Vegetarian', 80),
+('I091', 'Chicken Soup', 'Non-Vegetarian', 100),
+('I092', 'Dosa', 'Vegetarian', 60),
+('I093', 'Chicken Pulao', 'Non-Vegetarian', 220),
+('I094', 'Chettinad Chicken', 'Non-Vegetarian', 250),
+('I095', 'Vegetable Soup', 'Vegetarian', 50),
+('I096', 'Tofu Stir Fry', 'Vegetarian', 130),
+('I097', 'Mutton Masala', 'Non-Vegetarian', 260),
+('I098', 'Stuffed Paratha', 'Vegetarian', 70),
+('I099', 'Fish Manchurian', 'Non-Vegetarian', 190),
+('I100', 'Vegetable Pizza', 'Vegetarian', 200);
+
+INSERT INTO Ticket_Fare (Start_SID, Destination_SID, Fare) VALUES
+('001', '002', 150), -- Ahmedabad Junction to Vadodara Junction
+('001', '003', 200), -- Ahmedabad Junction to Surat Railway Station
+('001', '004', 250), -- Ahmedabad Junction to Rajkot Junction
+('001', '005', 300), -- Ahmedabad Junction to Bhavnagar Terminus
+('001', '006', 350), -- Ahmedabad Junction to Junagadh Junction
+('001', '007', 400), -- Ahmedabad Junction to Valsad Railway Station
+('001', '008', 450), -- Ahmedabad Junction to Anand Junction
+('001', '009', 500), -- Ahmedabad Junction to Surendranagar Junction
+('001', '010', 550), -- Ahmedabad Junction to Jamnagar Railway Station
+('001', '011', 600), -- Ahmedabad Junction to Gandhinagar Capital
+('001', '012', 650), -- Ahmedabad Junction to Bharuch Junction
+('001', '013', 700), -- Ahmedabad Junction to Patan Junction
+('001', '014', 750), -- Ahmedabad Junction to Navsari Railway Station
+('001', '015', 800), -- Ahmedabad Junction to Mehsana Junction
+('001', '016', 850), -- Ahmedabad Junction to Godhra Junction
+('001', '017', 900), -- Ahmedabad Junction to Dahod Railway Station
+('001', '018', 950), -- Ahmedabad Junction to Ankleshwar Junction
+('001', '019', 1000), -- Ahmedabad Junction to Nadiad Junction
+('001', '020', 1050), -- Ahmedabad Junction to Bhuj Railway Station
+('002', '003', 250), -- Vadodara Junction to Surat Railway Station
+('002', '004', 300), -- Vadodara Junction to Rajkot Junction
+('002', '005', 300), -- Vadodara Junction to Bhavnagar Terminus
+('002', '006', 350), -- Vadodara Junction to Junagadh Junction
+('002', '007', 400), -- Vadodara Junction to Valsad Railway Station
+('002', '008', 450), -- Vadodara Junction to Anand Junction
+('002', '009', 500), -- Vadodara Junction to Surendranagar Junction
+('002', '010', 550), -- Vadodara Junction to Jamnagar Railway Station
+('002', '011', 600), -- Vadodara Junction to Gandhinagar Capital
+('002', '012', 650), -- Vadodara Junction to Bharuch Junction
+('002', '013', 700), -- Vadodara Junction to Patan Junction
+('002', '014', 750), -- Vadodara Junction to Navsari Railway Station
+('002', '015', 800), -- Vadodara Junction to Mehsana Junction
+('002', '016', 850), -- Vadodara Junction to Godhra Junction
+('002', '017', 900), -- Vadodara Junction to Dahod Railway Station
+('002', '018', 950), -- Vadodara Junction to Ankleshwar Junction
+('002', '019', 1000), -- Vadodara Junction to Nadiad Junction
+('002', '020', 1050), -- Vadodara Junction to Bhuj Railway Station
+('003', '004', 300), -- Surat Railway Station to Rajkot Junction
+('003', '005', 350), -- Surat Railway Station to Bhavnagar Terminus
+('003', '006', 400), -- Surat Railway Station to Junagadh Junction
+('003', '007', 450), -- Surat Railway Station to Valsad Railway Station
+('003', '008', 500), -- Surat Railway Station to Anand Junction
+('003', '009', 550), -- Surat Railway Station to Surendranagar Junction
+('003', '010', 600), -- Surat Railway Station to Jamnagar Railway Station
+('003', '011', 650), -- Surat Railway Station to Gandhinagar Capital
+('003', '012', 700), -- Surat Railway Station to Bharuch Junction
+('003', '013', 750), -- Surat Railway Station to Patan Junction
+('003', '014', 800), -- Surat Railway Station to Navsari Railway Station
+('003', '015', 850), -- Surat Railway Station to Mehsana Junction
+('003', '016', 900), -- Surat Railway Station to Godhra Junction
+('003', '017', 950), -- Surat Railway Station to Dahod Railway Station
+('003', '018', 1000), -- Surat Railway Station to Ankleshwar Junction
+('003', '019', 1050), -- Surat Railway Station to Nadiad Junction
+('003', '020', 1100), -- Surat Railway Station to Bhuj Railway Station
+('004', '005', 350), -- Rajkot Junction to Bhavnagar Terminus
+('004', '006', 400), -- Rajkot Junction to Junagadh Junction
+('004', '007', 450), -- Rajkot Junction to Valsad Railway Station
+('004', '008', 500), -- Rajkot Junction to Anand Junction
+('004', '009', 550), -- Rajkot Junction to Surendranagar Junction
+('004', '010', 600), -- Rajkot Junction to Jamnagar Railway Station
+('004', '011', 650), -- Rajkot Junction to Gandhinagar Capital
+('004', '012', 700), -- Rajkot Junction to Bharuch Junction
+('004', '013', 750), -- Rajkot Junction to Patan Junction
+('004', '014', 800), -- Rajkot Junction to Navsari Railway Station
+('004', '015', 850), -- Rajkot Junction to Mehsana Junction
+('004', '016', 900), -- Rajkot Junction to Godhra Junction
+('004', '017', 950), -- Rajkot Junction to Dahod Railway Station
+('004', '018', 1000), -- Rajkot Junction to Ankleshwar Junction
+('004', '019', 1050), -- Rajkot Junction to Nadiad Junction
+('004', '020', 1100), -- Rajkot Junction to Bhuj Railway Station
+('005', '006', 400), -- Bhavnagar Terminus to Junagadh Junction
+('005', '007', 450), -- Bhavnagar Terminus to Valsad Railway Station
+('005', '008', 500), -- Bhavnagar Terminus to Anand Junction
+('005', '009', 550), -- Bhavnagar Terminus to Surendranagar Junction
+('005', '010', 600), -- Bhavnagar Terminus to Jamnagar Railway Station
+('005', '011', 650), -- Bhavnagar Terminus to Gandhinagar Capital
+('005', '012', 700), -- Bhavnagar Terminus to Bharuch Junction
+('005', '013', 750), -- Bhavnagar Terminus to Patan Junction
+('005', '014', 800), -- Bhavnagar Terminus to Navsari Railway Station
+('005', '015', 850), -- Bhavnagar Terminus to Mehsana Junction
+('005', '016', 900), -- Bhavnagar Terminus to Godhra Junction
+('005', '017', 950), -- Bhavnagar Terminus to Dahod Railway Station
+('005', '018', 1000), -- Bhavnagar Terminus to Ankleshwar Junction
+('005', '019', 1050), -- Bhavnagar Terminus to Nadiad Junction
+('005', '020', 1100), -- Bhavnagar Terminus to Bhuj Railway Station
+('006', '007', 450), -- Junagadh Junction to Valsad Railway Station
+('006', '008', 500), -- Junagadh Junction to Anand Junction
+('006', '009', 550), -- Junagadh Junction to Surendranagar Junction
+('006', '010', 600), -- Junagadh Junction to Jamnagar Railway Station
+('006', '011', 650), -- Junagadh Junction to Gandhinagar Capital
+('006', '012', 700), -- Junagadh Junction to Bharuch Junction
+('006', '013', 750), -- Junagadh Junction to Patan Junction
+('006', '014', 800), -- Junagadh Junction to Navsari Railway Station
+('006', '015', 850), -- Junagadh Junction to Mehsana Junction
+('006', '016', 900), -- Junagadh Junction to Godhra Junction
+('006', '017', 950), -- Junagadh Junction to Dahod Railway Station
+('006', '018', 1000), -- Junagadh Junction to Ankleshwar Junction
+('006', '019', 1050), -- Junagadh Junction to Nadiad Junction
+('006', '020', 1100), -- Junagadh Junction to Bhuj Railway Station
+('007', '008', 500), -- Valsad Railway Station to Anand Junction
+('007', '009', 550), -- Valsad Railway Station to Surendranagar Junction
+('007', '010', 600), -- Valsad Railway Station to Jamnagar Railway Station
+('007', '011', 650), -- Valsad Railway Station to Gandhinagar Capital
+('007', '012', 700), -- Valsad Railway Station to Bharuch Junction
+('007', '013', 750), -- Valsad Railway Station to Patan Junction
+('007', '014', 800), -- Valsad Railway Station to Navsari Railway Station
+('007', '015', 850), -- Valsad Railway Station to Mehsana Junction
+('007', '016', 900), -- Valsad Railway Station to Godhra Junction
+('007', '017', 950), -- Valsad Railway Station to Dahod Railway Station
+('007', '018', 1000), -- Valsad Railway Station to Ankleshwar Junction
+('007', '019', 1050), -- Valsad Railway Station to Nadiad Junction
+('007', '020', 1100), -- Valsad Railway Station to Bhuj Railway Station
+('008', '009', 550), -- Anand Junction to Surendranagar Junction
+('008', '010', 600), -- Anand Junction to Jamnagar Railway Station
+('008', '011', 650), -- Anand Junction to Gandhinagar Capital
+('008', '012', 700), -- Anand Junction to Bharuch Junction
+('008', '013', 750), -- Anand Junction to Patan Junction
+('008', '014', 800), -- Anand Junction to Navsari Railway Station
+('008', '015', 850), -- Anand Junction to Mehsana Junction
+('008', '016', 900), -- Anand Junction to Godhra Junction
+('008', '017', 950), -- Anand Junction to Dahod Railway Station
+('008', '018', 1000), -- Anand Junction to Ankleshwar Junction
+('008', '019', 1050), -- Anand Junction to Nadiad Junction
+('008', '020', 1100), -- Anand Junction to Bhuj Railway Station
+('009', '010', 600), -- Surendranagar Junction to Jamnagar Railway Station
+('009', '011', 650), -- Surendranagar Junction to Gandhinagar Capital
+('009', '012', 700), -- Surendranagar Junction to Bharuch Junction
+('009', '013', 750), -- Surendranagar Junction to Patan Junction
+('009', '014', 800), -- Surendranagar Junction to Navsari Railway Station
+('009', '015', 850), -- Surendranagar Junction to Mehsana Junction
+('009', '016', 900), -- Surendranagar Junction to Godhra Junction
+('009', '017', 950), -- Surendranagar Junction to Dahod Railway Station
+('009', '018', 1000), -- Surendranagar Junction to Ankleshwar Junction
+('009', '019', 1050), -- Surendranagar Junction to Nadiad Junction
+('009', '020', 1100), -- Surendranagar Junction to Bhuj Railway Station
+('010', '011', 650), -- Jamnagar Railway Station to Gandhinagar Capital
+('010', '012', 700), -- Jamnagar Railway Station to Bharuch Junction
+('010', '013', 750), -- Jamnagar Railway Station to Patan Junction
+('010', '014', 800), -- Jamnagar Railway Station to Navsari Railway Station
+('010', '015', 850), -- Jamnagar Railway Station to Mehsana Junction
+('010', '016', 900), -- Jamnagar Railway Station to Godhra Junction
+('010', '017', 950), -- Jamnagar Railway Station to Dahod Railway Station
+('010', '018', 1000), -- Jamnagar Railway Station to Ankleshwar Junction
+('010', '019', 1050), -- Jamnagar Railway Station to Nadiad Junction
+('010', '020', 1100), -- Jamnagar Railway Station to Bhuj Railway Station
+('011', '012', 700), -- Gandhinagar Capital to Bharuch Junction
+('011', '013', 750), -- Gandhinagar Capital to Patan Junction
+('011', '014', 800), -- Gandhinagar Capital to Navsari Railway Station
+('011', '015', 850), -- Gandhinagar Capital to Mehsana Junction
+('011', '016', 900), -- Gandhinagar Capital to Godhra Junction
+('011', '017', 950), -- Gandhinagar Capital to Dahod Railway Station
+('011', '018', 1000), -- Gandhinagar Capital to Ankleshwar Junction
+('011', '019', 1050), -- Gandhinagar Capital to Nadiad Junction
+('011', '020', 1100), -- Gandhinagar Capital to Bhuj Railway Station
+('012', '013', 750), -- Bharuch Junction to Patan Junction
+('012', '014', 800), -- Bharuch Junction to Navsari Railway Station
+('012', '015', 850), -- Bharuch Junction to Mehsana Junction
+('012', '016', 900), -- Bharuch Junction to Godhra Junction
+('012', '017', 950), -- Bharuch Junction to Dahod Railway Station
+('012', '018', 1000), -- Bharuch Junction to Ankleshwar Junction
+('012', '019', 1050), -- Bharuch Junction to Nadiad Junction
+('012', '020', 1100), -- Bharuch Junction to Bhuj Railway Station
+('013', '014', 800), -- Patan Junction to Navsari Railway Station
+('013', '015', 850), -- Patan Junction to Mehsana Junction
+('013', '016', 900), -- Patan Junction to Godhra Junction
+('013', '017', 950), -- Patan Junction to Dahod Railway Station
+('013', '018', 1000), -- Patan Junction to Ankleshwar Junction
+('013', '019', 1050), -- Patan Junction to Nadiad Junction
+('013', '020', 1100), -- Patan Junction to Bhuj Railway Station
+('014', '015', 850), -- Navsari Railway Station to Mehsana Junction
+('014', '016', 900), -- Navsari Railway Station to Godhra Junction
+('014', '017', 950), -- Navsari Railway Station to Dahod Railway Station
+('014', '018', 1000), -- Navsari Railway Station to Ankleshwar Junction
+('014', '019', 1050), -- Navsari Railway Station to Nadiad Junction
+('014', '020', 1100), -- Navsari Railway Station to Bhuj Railway Station
+('015', '016', 900), -- Mehsana Junction to Godhra Junction
+('015', '017', 950), -- Mehsana Junction to Dahod Railway Station
+('015', '018', 1000), -- Mehsana Junction to Ankleshwar Junction
+('015', '019', 1050), -- Mehsana Junction to Nadiad Junction
+('015', '020', 1100), -- Mehsana Junction to Bhuj Railway Station
+('016', '017', 950), -- Godhra Junction to Dahod Railway Station
+('016', '018', 1000), -- Godhra Junction to Ankleshwar Junction
+('016', '019', 1050), -- Godhra Junction to Nadiad Junction
+('016', '020', 1100), -- Godhra Junction to Bhuj Railway Station
+('017', '018', 1000), -- Dahod Railway Station to Ankleshwar Junction
+('017', '019', 1050), -- Dahod Railway Station to Nadiad Junction
+('017', '020', 1100), -- Dahod Railway Station to Bhuj Railway Station
+('018', '019', 1050), -- Ankleshwar Junction to Nadiad Junction
+('018', '020', 1100), -- Ankleshwar Junction to Bhuj Railway Station
+('019', '020', 1100); -- Nadiad Junction to Bhuj Railway Station
